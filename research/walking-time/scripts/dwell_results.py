@@ -7,23 +7,24 @@ from common import FIGURES, ROOT, TABLES, plt
 
 def main():
     d = json.loads((ROOT / "data/dwell_test.json").read_text())
-    labels = [
-        "Three rates",
-        "Previous rates",
-        "Naismith",
-        "Langmuir",
-        "Tobler",
-        "Rees",
-        "Swiss signposts",
-        "DIN 33466",
-    ]
+    # The reference calibration of the same model is reported in the appendix.
+    labels = {
+        "candidate": "Three-rate model",
+        "naismith": "Naismith",
+        "langmuir": "Langmuir",
+        "tobler93": "Tobler",
+        "rees": "Rees",
+        "swiss": "Swiss signposts",
+        "din_hike": "DIN 33466",
+    }
     lines = [
         r"\begin{tabular}{lrrrr}",
         r"\toprule",
         r"Model & Median & 95\% interval & 90th percentile & Short by $>20\%$ \\",
         r"\midrule",
     ]
-    for label, c in zip(labels, d["all"]["cells"].values(), strict=True):
+    for key, label in labels.items():
+        c = d["all"]["cells"][key]
         a, b = c["ci"]
         lines.append(
             f"{label} & {c['median']:.2f} & [{a:.2f}, {b:.2f}] & {c['p90']:.2f} & {c['under20']:.2f} "

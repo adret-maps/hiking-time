@@ -54,8 +54,9 @@ three-rate model's error from 10.5\pct{} to 8.6\pct{} (gain 1.87
 percentage points, 95\pct{} interval 0.48--3.18). For a fixed set of
 358 targets from 103 uploaders, ten earlier hikes reduced error from
 10.3\pct{} to 6.8\pct{}. The gain persisted in a transfer test across
-elevation models. Changes to the population parameters that improved
-the median could also increase the frequency of large underestimates.
+elevation models. Across two population calibrations, median errors
+differed by only 0.08 percentage points, yet the share of predictions
+more than 20\pct{} short differed by 1.42 points.
 \end{abstract}
 
 \section{Introduction}
@@ -189,8 +190,8 @@ We required timestamps on more than 80\pct{} of points. The initial screen requi
 mean speed 1.5--6.5\,km/h, at least 95\pct{} digital elevation model
 (DEM) coverage and at least 100\,m of relief. This screen used forward
 displacement over roughly 60 seconds with a threshold of 0.2\,m/s.
-We retained this screen for comparability with earlier experiments.
-It can exclude very slow walkers before the new detector sees them.
+This eligibility screen precedes both methods of identifying stops
+and can exclude very slow walkers.
 Of 20,180 candidate recordings, 13,462 remained after the filters below.
 The final sample comprised 6,903 OSM crawl recordings, 1,365 from
 the dump and 5,194 from hikr.org, totalling 1,498,292 pieces.
@@ -213,15 +214,11 @@ hikes from 291 uploaders, while the 2013 dump supplied 1,365 from
 423 (Table~\ref{tab:sources}). Weighting every hike equally can
 therefore give frequent contributors considerable influence.
 
-\paragraph{Stops.}
-An earlier procedure discarded 100\,m pieces slower than 1.8\,km/h unless
-their ascent rate reached 300\,m/h. In an audit of one random recording
-per held-out uploader in the earlier sample, 892 of 977 could be
-reconstructed with every piece speed matching to rounding precision.
-Of 1,574 discarded pieces descending at grades steeper than 20\pct{},
-1,111 met the displacement criterion for at least 90\pct{} of their time.
-This disagreement prompted a change to the measurement of moving time.
-
+\paragraph{Spatial dwell detection.}
+A slow descent poses a measurement problem. A walker negotiating a
+steep section may cover little ground in a minute while moving
+continuously. For the primary analysis we identified stops from the
+spatial concentration of successive GPS fixes.
 We split tracks at segment boundaries, invalid positions, non-increasing
 times or gaps over 180 seconds. Within each run we interpolated local
 horizontal positions every five seconds and measured the span on four
@@ -254,29 +251,44 @@ within one piece, 0.5\pct{} of duration and 2\pct{} of ascent. This
 removed 2,058 of 16,183 traces before the final minimum of 30 pieces.
 
 
-\paragraph{What the filter changes.}
+\paragraph{Speed-threshold filtering.}
+For comparison, we retained GPS fixes next to at least one step
+that passed the displacement screen. Within each consecutive run of
+retained fixes we formed 100\,m pieces. We discarded pieces slower
+than 1.8\,km/h unless the ascent rate reached 300\,m/h. This exception
+allows slow climbs to count as walking. There is no corresponding
+exception for descents.
+
+To assess how often this rule excluded sustained movement, we sampled
+one recording at random per held-out uploader in the speed-filtered
+sample. For 892 of 977 recordings we reproduced every piece speed to
+rounding precision. Of 1,574 discarded pieces on descents steeper
+than 20\pct{}, 1,111 met the displacement criterion for at least
+90\pct{} of their duration.
+
+\paragraph{Effect on measured speed.}
 We matched 6,032 test recordings from 954 uploaders by file identifier
-across the two procedures. The earlier segmentation formed pieces on
-runs of fixes adjacent to steps passing the displacement screen, then
-applied the piece-speed filter. The new procedure removes stationary
-time and distance before locating the cuts. Figure~\ref{fig:clean}
-compares the distributions of the resulting pieces. The units of
-matching are the recordings. A particular 100\,m piece need not be in
-the same place under the two procedures.
+(Fig.~\ref{fig:clean}). Spatial dwell detection removes stationary time
+and distance before cutting the path into pieces. Speed-threshold
+filtering discards complete pieces after segmentation. The two
+methods therefore cover the same recordings but can place the
+100\,m boundaries at different points along the path.
 
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=.94\linewidth]{d3_cleaning.pdf}
 \caption{Speed distributions on the same recordings. Each distribution
-integrates to 100\pct{}. The dotted line marks 1.8\,km/h. The old rule
-retained slow pieces only on sufficiently rapid ascents.}
+integrates to 100\pct{}. The dotted line marks the 1.8\,km/h cutoff
+used in speed-threshold filtering. Spatial dwell detection uses the
+spread of GPS positions over time.}
 \label{fig:clean}
 \end{figure}
 
-On descents steeper than 20\pct{}, 9.56\pct{} of the new pieces were
-slower than 1.8\,km/h. The earlier rule removed every such piece by
-construction. Yet total retained distance across all grades fell from
-66,905 to 62,073\,km, and measured time from 21,254 to 19,601 hours.
+On descents steeper than 20\pct{}, 9.56\pct{} of pieces retained by
+spatial dwell detection were slower than 1.8\,km/h. Speed-threshold
+filtering excluded all such pieces by definition. Across all grades,
+spatial dwell detection retained less distance (62,073 versus
+66,905\,km) and less time (19,601 versus 21,254 hours).
 Removing a pause can also remove distance accumulated while a stationary
 receiver drifts. Changes to segment boundaries and the loss of incomplete
 pieces contribute too. We cannot assign the entire difference to rests.
@@ -300,9 +312,10 @@ pieces contribute too. We cannot assign the entire difference to rests.
   swisstopo's linear continuation, $17\,S$ up and $-9\,S$ down
   \citep{geoadmin}, where the handbook sets times by experience.
 \end{itemize}
-\paragraph{Blend.} Per piece, with horizontal time $t_h$ from the flat speed
-$v_f$ and vertical time $t_v$ from the climb rate $v_u$ or descent rate $v_d$
-(m/h):
+\paragraph{Three-rate model.}
+Our primary model uses a flat speed $v_f$ in km/h and separate climb
+and descent rates $v_u$ and $v_d$ in m/h. For each piece we blend
+the horizontal time $t_h$ with the vertical time $t_v$ according to
 \begin{equation}
   t = \left(t_h^k + t_v^k\right)^{1/k}.
   \label{eq:blend}
@@ -390,11 +403,11 @@ of the available route characteristics.
 A deterministic hash split assigned 656 uploaders to initial fitting,
 318 to development and 981 to testing. We chose the model using
 development data, refitted it on the combined 974 uploaders and froze
-its parameters. Earlier analyses had examined the same broad test
-partition using other cleaning rules. The additional tree, transfer
-and repeatability analyses were exploratory and used the frozen
-three-rate fit as a reference. We therefore also evaluated
-new uploaders separately.
+its parameters. The test partition had also been examined under other
+cleaning rules, so it was not a wholly independent validation sample.
+The tree, transfer and repeatability analyses were exploratory and
+used the frozen three-rate fit as a reference. We also evaluated a
+separate sample of previously unseen uploaders.
 
 \paragraph{Model selection.}
 We refitted the shape for $k=1,1.5,2,3,4,5,8$ and the maximum, and
@@ -403,14 +416,13 @@ allowed $k$ to vary from 1.5 to 6 in another fit. The latter reached
 maximum were 10.36, 10.32, 10.13 and 10.21\pct{}. At $k=5$ the ratio
 of total observed to predicted time on grades below $-30$\pct{} was
 0.94, against 0.87 for the maximum. We chose five as a compromise
-between whole-hike error, grade bias and continuity with the earlier
-fit. Estimating the descent bonus freely gave 0.135 and left the
+between whole-hike error, grade bias and proximity to the exponent
+of 4.898 used in the reference calibration (Appendix~\ref{sec:calibration}).
+Estimating the descent bonus freely gave 0.135 and left the
 $-10$ to $-3$\pct{} band 11\pct{} slower than predicted. We retained
 $\beta=0.07$. The final rates were 3.773\,km/h, 469\,m/h up and
 884\,m/h down, with $e_u=-0.673$, $g_u=0.255$, $g_d=0.082$ and
-$a=0.0653$. The earlier parameter set used $k=4.898$, 3.707\,km/h,
-473 and 960\,m/h, $e_u=-0.526$ and $a=0.078$.
-
+$a=0.0653$.
 
 \begin{table}[!ht]
 \centering\small
@@ -432,7 +444,7 @@ in median error without history. A faster vertical rate can offset a
 larger contribution from horizontal time. The fitted rates describe a
 particular model and measurement procedure.
 
-We used the original log-rate widths (0.12, 0.25, 0.35) throughout the
+We held the log-rate widths fixed at (0.12, 0.25, 0.35) throughout the
 exponent comparison. We then compared these widths with half and twice
 their values, with no penalty, and with widths estimated from the
 training histories. On the 149 development targets, median errors after
@@ -474,8 +486,7 @@ structure fixed and refitted the rates, shape adjustments and prior
 widths using only training recordings covered by the Italian DEM.
 We scored this fit on test uploaders' GLO-30 recordings, excluding
 mixed coverage and allowing only GLO-30 hikes as personal history.
-This restriction tests the portability of fitted parameters. The earlier
-selection of the structure used both elevation sources.
+This restriction tests the portability of fitted parameters. Both elevation sources contributed to model selection.
 
 \paragraph{Metrics.}
 Each target has equal weight. We report the median and 90th percentile
@@ -508,14 +519,8 @@ more than 20\pct{} below measured moving time.}
 \paragraph{Estimates without history.}
 Tobler gave the lowest median among the published rules
 (Table~\ref{tab:models}). The three-rate fit improved on it by
-1.26 points [0.50, 1.92]. The difference from the previous parameter
-set was small (0.08 points [$-0.28$, 0.39]). Large underestimates
-increased by 1.42 points [0.98, 1.90]. Multiplying both sets of
-predictions by 1.09, the planner's default pace adjustment, reduced
-the frequencies to 2.69\pct{} for the new model and 2.14\pct{} for
-the previous one (difference 0.55 [0.32, 0.77]). These comparisons
-use identical reconstructed moving times.
-
+1.26 points [0.50, 1.92]. On the same hikes, the three-rate model
+reduced the 90th percentile of error from 27.80 to 25.51\pct{}.
 
 \paragraph{Why Naismith can be close at the finish.}
 Naismith predicted a median of 96.4\pct{} of measured time.
@@ -673,7 +678,7 @@ underestimates exceeding 20\pct{} changed from 6.70\pct{} without
 history to 6.98\pct{} after one and 5.03\pct{} after ten. The median
 benefit of three rates over a single multiplier was 0.72 points
 [0.13, 1.14] after two and 0.50 points [$-0.25$, 1.37] after ten
-(Fig.~\ref{fig:curve}). The earlier prior widths of 0.12, 0.25 and 0.35
+(Fig.~\ref{fig:curve}). Fixed prior widths of 0.12, 0.25 and 0.35
 gave 8.23\pct{} after one and 6.95\pct{} after ten. The paired intervals
 for changing the widths included zero at every depth.
 Extending the same histories from five to ten recordings changed the
@@ -689,8 +694,8 @@ depends little on that rate. The evidence supports a gain over no
 history more clearly than a particular number of recordings to collect.
 
 \paragraph{Repeatability on familiar routes.}
-We compared walks by the same uploader across the entire rebuilt
-sample. Starting with an unmatched recording, we grouped remaining
+We compared walks by the same uploader across the full
+study sample. Starting with an unmatched recording, we grouped remaining
 ones within 5\pct{} of its length and less than 30\,m mean absolute
 elevation difference at 50 equally spaced positions, allowing the
 opposite direction. For a group of size $n$ we centred log times on
@@ -747,9 +752,8 @@ the effect of changing raster resolution on a given route.
 \paragraph{Additional uploaders.}
 We queried 22 additional OSM tiles on 21 December 2026 across European
 mountain regions, retaining one recording from each of 30 previously
-unknown uploaders. Seventeen met the eligibility criteria. Median error was
-9.10\pct{} [2.77, 12.93] for the frozen model and 7.63\pct{} for
-the earlier parameters. The paired interval included zero. In a separate
+unknown uploaders. Seventeen met the eligibility criteria. The three-rate model
+gave a median error of 9.10\pct{} [2.77, 12.93]. In a separate
 test of 49 archived walks by 43 previously unused uploaders with
 50--100\,m relief, the model gave 19.76\pct{} [12.11, 24.55].
 Neither sample assesses personalisation.
@@ -789,9 +793,10 @@ personal histories might perform differently.
 A planner displaying only an arrival time can miss a biased estimate
 to the high point. Reporting grade-specific residuals alongside
 whole-hike error exposes this problem. A second choice concerns the
-direction of error. With the planner's default pace adjustment the
-refit reduced median error from 12.69 to 11.95\pct{} but increased
-the share of large underestimates. The acceptable trade-off depends
+direction of error. Two calibrations of the three-rate model yielded
+similar median errors. The frequency of large underestimates was
+higher for the fit with the lower median (8.87 versus 7.46\pct{})
+(Appendix~\ref{sec:calibration}). The acceptable trade-off depends
 on how walkers use the estimate. These data contain no observations
 of accidents or of decisions made from forecasts.
 
@@ -806,18 +811,16 @@ and our medians on held-out uploaders are not directly comparable.
 A useful next test would combine earlier hikes with a dynamic pace
 model and stratify results by duration predicted before departure.
 
-\paragraph{Sensitivity to cleaning.}
-Repeating the analysis on the earlier piece filter gave 11.06\pct{}
-without history and 6.31\pct{} after ten. Lowering its speed cutoff
-to 1.2\,km/h gave 11.65 and 7.21\pct{} on the same targets. Changing
-the filter changes both time and distance scored. To isolate the
-practical difference between pipelines we also kept the new target
-fixed and restricted histories to recordings surviving both pipelines.
-For 338 targets from 96 uploaders, fitting the new model on the new
-histories gave 6.71\pct{} after ten. The previous model fitted on
-histories excluding slow pieces and their neighbours gave 6.86\pct{}
-(paired gain 0.14 points [$-0.55$, 0.67]). These results leave substantial
-uncertainty about whether switching pipelines helps an existing user.
+\paragraph{Sensitivity to the definition of moving time.}
+The benefit of personalisation persisted under both cleaning methods.
+With speed-threshold filtering at 1.8\,km/h, median error on 358 targets
+from 104 uploaders fell from 11.06\pct{} without history to 6.31\pct{}
+with ten recordings. At 1.2\,km/h the corresponding errors on the same
+recordings were 11.65 and 7.21\pct{}. Both thresholds retained the
+exception for climbing at least 300\,m/h. Changing the threshold alters
+both measured distance and moving time. The spatial dwell analysis also
+used a different cohort (358 targets from 103 uploaders). These errors
+therefore cannot establish which method best identifies natural stops.
 
 \paragraph{Limitations.}
 Uploaders self-select. The recorded path supplies the route and can
@@ -835,12 +838,12 @@ In-progress estimates address a separate decision and are reported in
 Appendix~\ref{sec:progress}.
 
 \section{Conclusion}
-A single earlier recording improved median moving-time estimates,
-and the gain persisted across three approaches to stop detection.
-Changing population parameters had a smaller effect on median
-error and increased the frequency of large underestimates. Route
-planners should evaluate those errors separately before changing
-their defaults.
+A single recorded hike improved the estimate for the next outing.
+On a fixed set of targets, ten earlier hikes reduced median error
+from 10.3\pct{} to 6.8\pct{}. The benefit of personalisation persisted
+under different definitions of moving time. Whole-hike errors can
+conceal opposing biases on climbs and descents. Route planners should
+also report how often estimates fall substantially short.
 
 \section{Data and code}
 The companion repository at \url{https://github.com/adret-maps/hiking-time}
@@ -865,7 +868,8 @@ The author has no institutional affiliation and consulted no ethics committee.
 
 \section*{Competing interests}
 The author develops and operates Adret (\url{https://adret.it}), a route
-planner using the earlier model. The candidate was evaluated separately.
+planner that uses the reference calibration in
+Appendix~\ref{sec:calibration}. The primary study fit was evaluated separately.
 Adret is free during beta and may offer paid features in the future.
 
 \section*{Funding}
@@ -888,14 +892,42 @@ includes geometry and tags.}
 \input{tables/d3_history.tex}
 \end{table}
 
-The choice of pace correction matters even for the same formula.
-After ten earlier hikes the whole-hike multiplier gave 7.99\pct{}
-for the blend, against 7.34\pct{} for the penalised common shift
-fitted by blocks. The latter uses information about variation within
-a hike. The three-rate fit uses the same blocks and allows the shifts
-to differ. A single multiplier also accounts for much of the
-discrepancy between DIN and measured moving time, reducing its error
-from 56.33 to 10.86\pct{} after one recording in this cohort.
+With ten recordings, median error for the blend was 7.99\pct{}
+with a whole-hike multiplier, 7.34\pct{} with one penalised shift
+fitted to kilometre blocks and 6.84\pct{} with three shifts fitted
+to those blocks. For DIN, a multiplier from just one recording
+reduced error from 56.33 to 10.86\pct{}.
+
+\section{Sensitivity to population calibration}
+\label{sec:calibration}
+\paragraph{Fixed targets.}
+We applied Eq.~\ref{eq:blend} to the same 6,209 hikes without personal
+history, using spatial dwell detection throughout. The Adret route
+planner supplied the reference calibration ($k=4.898$, 3.707\,km/h
+on level ground, 473\,m/h up, 960\,m/h down, $e_u=-0.526$, $g_u=0.21$,
+$g_d=-0.208$, $a=0.078$).
+
+Reference median error was 10.98\pct{} [10.28, 11.68] and the 90th
+percentile was 25.94\pct{}. The study fit reduced the median by
+0.08 percentage points [$-0.28$, 0.39]. Underestimates exceeding
+20\pct{} rose from 7.46 to 8.87\pct{} (difference 1.42 points
+[0.98, 1.90]). On the separate sample of 17 OSM uploaders, median
+errors were 7.63 and 9.10\pct{}, respectively, with a paired
+interval spanning zero.
+
+With the planner's default multiplier of 1.09, the reference and study
+fits gave median errors of 12.69 and 11.95\pct{}, respectively.
+Large underestimates occurred on 2.14 and 2.69\pct{} of hikes
+(difference 0.55 points [0.32, 0.77]).
+
+\paragraph{Matched histories.}
+For 338 targets from 96 uploaders, we fixed target moving times and
+used ten earlier recordings retained by both methods. Median error
+was 6.71\pct{} for the study fit with spatial dwell detection and
+6.86\pct{} for the reference calibration with speed-threshold filtering
+of histories, excluding neighbours of rejected pieces as well.
+The paired gain of 0.14 points [$-0.55$, 0.67] combines the effects
+of calibration and cleaning. Neither effect can be isolated here.
 
 \section{Updating the remaining time during a walk}
 \label{sec:progress}
@@ -953,7 +985,8 @@ before scoring. The live service changes over time. The code records
 the bounding boxes and selection procedure for a comparable sample.
 
 \raggedright
-\setlength{\bibsep}{4pt}
+\small
+\setlength{\bibsep}{2pt}
 \bibliographystyle{plainnat}
 \bibliography{refs}
 \end{document}

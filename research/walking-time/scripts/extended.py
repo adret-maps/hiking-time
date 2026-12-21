@@ -274,7 +274,7 @@ def figures(d):
     f, ax = plt.subplots(figsize=(6.3, 2.95), layout="constrained")
     for key, label, color, m in [
         ("no_alt", "Altitude term removed", RUST, "s"),
-        ("blend", "Frozen model", BLUE, "o"),
+        ("blend", "Three-rate model", BLUE, "o"),
     ]:
         ax.plot(d["elev"]["ratio"][key], label=label, c=color, marker=m, lw=2)
     ax.axhline(1, c="#333333", lw=0.8, ls="--")
@@ -292,17 +292,24 @@ def figures(d):
         axes, ["all", "down"], ["All grades", "Descents steeper than 20%"], strict=True
     ):
         for k, label, col in [
-            ("previous", "Earlier filter", RUST),
-            ("dwell", "GPS clusters", BLUE),
+            ("previous", "Speed-threshold filtering", RUST),
+            ("dwell", "Spatial dwell detection", BLUE),
         ]:
             v = np.array(c[k][key])
             ax.stairs(
-                100 * v / v.sum() / np.diff(c["edges"]), c["edges"], label=label, color=col, lw=1.8
+                100 * v / v.sum() / np.diff(c["edges"]),
+                c["edges"],
+                label=label,
+                color=col,
+                lw=1.8,
+                linestyle="--" if k == "previous" else "-",
             )
         ax.axvline(1.8, c="#555555", ls=":", lw=1)
         ax.set(xlabel="Piece speed (km/h)", title=title, xlim=(0, 8))
     axes[0].set_ylabel("Density (% per km/h)")
-    axes[1].legend(frameon=False, loc="upper right")
+    f.legend(
+        *axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2, frameon=False
+    )
     finish(f, "cleaning")
     t = d["tails"]
     f, axes = plt.subplots(1, 2, figsize=(6.45, 3.05), layout="constrained", sharey=True)
