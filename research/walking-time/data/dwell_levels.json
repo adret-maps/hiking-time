@@ -1,0 +1,54 @@
+{
+  "fit": {
+    "hikers": 981,
+    "targets": 6209,
+    "cells": {
+      "previous": {
+        "median": 10.985,
+        "ci": [10.277, 11.676],
+        "p90": 25.942,
+        "under20": 7.457,
+        "gain_vs_first": 0.0,
+        "gain_ci": [0.0, 0.0]
+      },
+      "candidate": {
+        "median": 10.906,
+        "ci": [10.183, 11.76],
+        "p90": 25.507,
+        "under20": 8.874,
+        "gain_vs_first": 0.079,
+        "gain_ci": [-0.284, 0.392],
+        "gain_vs_previous": 0.079,
+        "step_ci": [-0.284, 0.392]
+      }
+    },
+    "under20_delta": 1.4172974714124658,
+    "ci": [0.975, 1.898]
+  },
+  "steady": {
+    "hikers": 981,
+    "targets": 6209,
+    "cells": {
+      "previous": {
+        "median": 12.692,
+        "ci": [10.918, 14.834],
+        "p90": 34.652,
+        "under20": 2.142,
+        "gain_vs_first": 0.0,
+        "gain_ci": [0.0, 0.0]
+      },
+      "candidate": {
+        "median": 11.948,
+        "ci": [10.412, 13.765],
+        "p90": 32.438,
+        "under20": 2.69,
+        "gain_vs_first": 0.744,
+        "gain_ci": [0.373, 1.203],
+        "gain_vs_previous": 0.744,
+        "step_ci": [0.373, 1.203]
+      }
+    },
+    "under20_delta": 0.5475922048639073,
+    "ci": [0.321, 0.766]
+  }
+}

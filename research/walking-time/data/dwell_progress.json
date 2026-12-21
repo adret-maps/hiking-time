@@ -1,0 +1,252 @@
+{
+  "0": {
+    "k": 25,
+    "progress": {
+      "5": {
+        "hikers": 981,
+        "targets": 6209,
+        "cells": {
+          "unchanged": {
+            "median": 11.013,
+            "ci": [10.286, 11.857],
+            "p90": 25.741,
+            "under20": 9.39,
+            "gain_vs_first": 0.0,
+            "gain_ci": [0.0, 0.0]
+          },
+          "updated": {
+            "median": 9.44,
+            "ci": [8.786, 10.088],
+            "p90": 21.952,
+            "under20": 8.101,
+            "gain_vs_first": 1.573,
+            "gain_ci": [1.098, 2.135],
+            "gain_vs_previous": 1.573,
+            "step_ci": [1.098, 2.135]
+          }
+        }
+      },
+      "20": {
+        "hikers": 981,
+        "targets": 6209,
+        "cells": {
+          "unchanged": {
+            "median": 11.353,
+            "ci": [10.648, 12.109],
+            "p90": 26.405,
+            "under20": 10.211,
+            "gain_vs_first": 0.0,
+            "gain_ci": [0.0, 0.0]
+          },
+          "updated": {
+            "median": 8.73,
+            "ci": [8.213, 9.268],
+            "p90": 20.726,
+            "under20": 7.07,
+            "gain_vs_first": 2.623,
+            "gain_ci": [2.043, 3.193],
+            "gain_vs_previous": 2.623,
+            "step_ci": [2.043, 3.193]
+          }
+        }
+      },
+      "40": {
+        "hikers": 981,
+        "targets": 6209,
+        "cells": {
+          "unchanged": {
+            "median": 11.626,
+            "ci": [10.989, 12.355],
+            "p90": 27.871,
+            "under20": 10.356,
+            "gain_vs_first": 0.0,
+            "gain_ci": [0.0, 0.0]
+          },
+          "updated": {
+            "median": 8.352,
+            "ci": [8.031, 8.878],
+            "p90": 21.138,
+            "under20": 4.381,
+            "gain_vs_first": 3.274,
+            "gain_ci": [2.699, 3.866],
+            "gain_vs_previous": 3.274,
+            "step_ci": [2.699, 3.866]
+          }
+        }
+      },
+      "60": {
+        "hikers": 981,
+        "targets": 6209,
+        "cells": {
+          "unchanged": {
+            "median": 12.574,
+            "ci": [11.668, 13.481],
+            "p90": 31.387,
+            "under20": 9.067,
+            "gain_vs_first": 0.0,
+            "gain_ci": [0.0, 0.0]
+          },
+          "updated": {
+            "median": 9.52,
+            "ci": [8.801, 10.408],
+            "p90": 25.459,
+            "under20": 3.286,
+            "gain_vs_first": 3.054,
+            "gain_ci": [2.119, 3.695],
+            "gain_vs_previous": 3.054,
+            "step_ci": [2.119, 3.695]
+          }
+        }
+      },
+      "80": {
+        "hikers": 981,
+        "targets": 6209,
+        "cells": {
+          "unchanged": {
+            "median": 14.594,
+            "ci": [13.33, 15.99],
+            "p90": 37.053,
+            "under20": 8.697,
+            "gain_vs_first": 0.0,
+            "gain_ci": [0.0, 0.0]
+          },
+          "updated": {
+            "median": 12.065,
+            "ci": [11.061, 13.136],
+            "p90": 32.208,
+            "under20": 3.737,
+            "gain_vs_first": 2.529,
+            "gain_ci": [1.579, 3.465],
+            "gain_vs_previous": 2.529,
+            "step_ci": [1.579, 3.465]
+          }
+        }
+      }
+    }
+  },
+  "10": {
+    "k": 85,
+    "progress": {
+      "5": {
+        "hikers": 103,
+        "targets": 358,
+        "cells": {
+          "unchanged": {
+            "median": 7.164,
+            "ci": [6.016, 7.693],
+            "p90": 17.643,
+            "under20": 5.307,
+            "gain_vs_first": 0.0,
+            "gain_ci": [0.0, 0.0]
+          },
+          "updated": {
+            "median": 6.699,
+            "ci": [5.751, 7.424],
+            "p90": 17.933,
+            "under20": 5.866,
+            "gain_vs_first": 0.465,
+            "gain_ci": [-0.166, 0.987],
+            "gain_vs_previous": 0.465,
+            "step_ci": [-0.166, 0.987]
+          }
+        }
+      },
+      "20": {
+        "hikers": 103,
+        "targets": 358,
+        "cells": {
+          "unchanged": {
+            "median": 7.118,
+            "ci": [6.43, 8.143],
+            "p90": 18.652,
+            "under20": 5.587,
+            "gain_vs_first": 0.0,
+            "gain_ci": [0.0, 0.0]
+          },
+          "updated": {
+            "median": 7.027,
+            "ci": [6.092, 8.121],
+            "p90": 17.614,
+            "under20": 3.911,
+            "gain_vs_first": 0.091,
+            "gain_ci": [-0.772, 0.93],
+            "gain_vs_previous": 0.091,
+            "step_ci": [-0.772, 0.93]
+          }
+        }
+      },
+      "40": {
+        "hikers": 103,
+        "targets": 358,
+        "cells": {
+          "unchanged": {
+            "median": 7.823,
+            "ci": [6.741, 9.317],
+            "p90": 22.271,
+            "under20": 6.704,
+            "gain_vs_first": 0.0,
+            "gain_ci": [0.0, 0.0]
+          },
+          "updated": {
+            "median": 6.942,
+            "ci": [6.229, 8.056],
+            "p90": 18.922,
+            "under20": 5.028,
+            "gain_vs_first": 0.881,
+            "gain_ci": [-0.12, 1.851],
+            "gain_vs_previous": 0.881,
+            "step_ci": [-0.12, 1.851]
+          }
+        }
+      },
+      "60": {
+        "hikers": 103,
+        "targets": 358,
+        "cells": {
+          "unchanged": {
+            "median": 8.072,
+            "ci": [6.525, 9.136],
+            "p90": 23.547,
+            "under20": 6.425,
+            "gain_vs_first": 0.0,
+            "gain_ci": [0.0, 0.0]
+          },
+          "updated": {
+            "median": 7.487,
+            "ci": [6.538, 8.633],
+            "p90": 21.155,
+            "under20": 4.19,
+            "gain_vs_first": 0.585,
+            "gain_ci": [-0.781, 1.489],
+            "gain_vs_previous": 0.585,
+            "step_ci": [-0.781, 1.489]
+          }
+        }
+      },
+      "80": {
+        "hikers": 103,
+        "targets": 358,
+        "cells": {
+          "unchanged": {
+            "median": 10.15,
+            "ci": [9.117, 11.547],
+            "p90": 25.396,
+            "under20": 5.866,
+            "gain_vs_first": 0.0,
+            "gain_ci": [0.0, 0.0]
+          },
+          "updated": {
+            "median": 10.392,
+            "ci": [9.128, 11.658],
+            "p90": 25.348,
+            "under20": 2.793,
+            "gain_vs_first": -0.243,
+            "gain_ci": [-1.383, 0.818],
+            "gain_vs_previous": -0.243,
+            "step_ci": [-1.383, 0.818]
+          }
+        }
+      }
+    }
+  }
+}

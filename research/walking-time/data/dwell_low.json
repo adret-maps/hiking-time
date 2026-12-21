@@ -1,0 +1,86 @@
+{
+  "all": {
+    "hikers": 43,
+    "targets": 49,
+    "cells": {
+      "candidate": {
+        "median": 19.764,
+        "ci": [12.111, 24.554],
+        "p90": 36.185,
+        "under20": 2.041,
+        "gain_vs_first": 0.0,
+        "gain_ci": [0.0, 0.0]
+      },
+      "previous": {
+        "median": 20.748,
+        "ci": [11.978, 25.781],
+        "p90": 38.588,
+        "under20": 2.041,
+        "gain_vs_first": -0.984,
+        "gain_ci": [-2.191, 1.429],
+        "gain_vs_previous": -0.984,
+        "step_ci": [-2.191, 1.429]
+      },
+      "naismith": {
+        "median": 12.941,
+        "ci": [8.694, 16.88],
+        "p90": 29.442,
+        "under20": 10.204,
+        "gain_vs_first": 6.822,
+        "gain_ci": [-1.872, 13.321],
+        "gain_vs_previous": 7.807,
+        "step_ci": [-1.108, 15.109]
+      },
+      "langmuir": {
+        "median": 12.051,
+        "ci": [9.508, 17.699],
+        "p90": 29.837,
+        "under20": 14.286,
+        "gain_vs_first": 7.712,
+        "gain_ci": [-2.88, 12.68],
+        "gain_vs_previous": 0.89,
+        "step_ci": [-2.149, 1.976]
+      },
+      "tobler93": {
+        "median": 9.059,
+        "ci": [6.713, 14.896],
+        "p90": 29.497,
+        "under20": 22.449,
+        "gain_vs_first": 10.704,
+        "gain_ci": [-1.119, 17.223],
+        "gain_vs_previous": 2.992,
+        "step_ci": [-0.571, 7.173]
+      },
+      "rees": {
+        "median": 10.878,
+        "ci": [7.343, 15.907],
+        "p90": 25.778,
+        "under20": 18.367,
+        "gain_vs_first": 8.885,
+        "gain_ci": [-0.771, 15.243],
+        "gain_vs_previous": -1.819,
+        "step_ci": [-4.248, 1.786]
+      },
+      "swiss": {
+        "median": 18.88,
+        "ci": [14.578, 22.166],
+        "p90": 33.241,
+        "under20": 6.122,
+        "gain_vs_first": 0.884,
+        "gain_ci": [-5.179, 5.425],
+        "gain_vs_previous": -8.002,
+        "step_ci": [-12.012, -1.626]
+      },
+      "din_hike": {
+        "median": 38.744,
+        "ci": [31.724, 46.894],
+        "p90": 62.438,
+        "under20": 0.0,
+        "gain_vs_first": -18.98,
+        "gain_ci": [-27.304, -11.955],
+        "gain_vs_previous": -19.864,
+        "step_ci": [-25.723, -13.665]
+      }
+    }
+  }
+}

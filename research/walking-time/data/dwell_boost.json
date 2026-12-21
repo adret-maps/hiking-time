@@ -1,0 +1,697 @@
+{
+  "sklearn": "1.10.0",
+  "grade_scale": 1.0489847312927487,
+  "geometry_scale": 1.0276532976497332,
+  "tags_scale": 1.027706666523822,
+  "oracle_scale": 1.0271056995912713,
+  "population": {
+    "hikers": 981,
+    "targets": 6209,
+    "cells": {
+      "blend": {
+        "median": 10.906,
+        "ci": [10.183, 11.76],
+        "p90": 25.507,
+        "under20": 8.874,
+        "gain_vs_first": 0.0,
+        "gain_ci": [0.0, 0.0]
+      },
+      "grade": {
+        "median": 11.235,
+        "ci": [10.388, 12.032],
+        "p90": 26.639,
+        "under20": 8.198,
+        "gain_vs_first": -0.329,
+        "gain_ci": [-0.674, 0.049],
+        "gain_vs_previous": -0.329,
+        "step_ci": [-0.674, 0.049]
+      },
+      "geometry": {
+        "median": 9.98,
+        "ci": [9.409, 10.725],
+        "p90": 24.826,
+        "under20": 6.249,
+        "gain_vs_first": 0.925,
+        "gain_ci": [0.511, 1.325],
+        "gain_vs_previous": 1.254,
+        "step_ci": [0.855, 1.665]
+      },
+      "tags": {
+        "median": 9.952,
+        "ci": [9.315, 10.722],
+        "p90": 24.716,
+        "under20": 6.297,
+        "gain_vs_first": 0.954,
+        "gain_ci": [0.532, 1.342],
+        "gain_vs_previous": 0.028,
+        "step_ci": [-0.094, 0.135]
+      }
+    }
+  },
+  "oracle": {
+    "hikers": 870,
+    "targets": 4938,
+    "cells": {
+      "blend": {
+        "median": 6.106,
+        "ci": [5.776, 6.435],
+        "p90": 15.68,
+        "under20": 1.114,
+        "gain_vs_first": 0.0,
+        "gain_ci": [0.0, 0.0]
+      },
+      "trees": {
+        "median": 5.793,
+        "ci": [5.509, 6.077],
+        "p90": 14.9,
+        "under20": 1.114,
+        "gain_vs_first": 0.312,
+        "gain_ci": [0.055, 0.557],
+        "gain_vs_previous": 0.312,
+        "step_ci": [0.055, 0.557]
+      },
+      "naismith": {
+        "median": 11.93,
+        "ci": [11.248, 12.679],
+        "p90": 27.735,
+        "under20": 13.102,
+        "gain_vs_first": -5.825,
+        "gain_ci": [-6.678, -5.125],
+        "gain_vs_previous": -6.137,
+        "step_ci": [-6.867, -5.557]
+      },
+      "naismith_flat": {
+        "median": 19.014,
+        "ci": [17.964, 20.4],
+        "p90": 37.2,
+        "under20": 0.365,
+        "gain_vs_first": -12.909,
+        "gain_ci": [-14.373, -11.806],
+        "gain_vs_previous": -7.084,
+        "step_ci": [-8.528, -5.896]
+      }
+    }
+  },
+  "cancellation": {
+    "blend": {
+      "opposed_pct": 11.8698663230794,
+      "separate": 11.568742558659482,
+      "combined": 10.905695196198975
+    },
+    "naismith": {
+      "opposed_pct": 89.20921243356418,
+      "separate": 30.008329736137085,
+      "combined": 12.88659966007762
+    },
+    "langmuir": {
+      "opposed_pct": 88.46835239168949,
+      "separate": 28.823282498180358,
+      "combined": 12.38091312586249
+    },
+    "tobler93": {
+      "opposed_pct": 39.84538573039137,
+      "separate": 15.11682837006562,
+      "combined": 12.16133579879898
+    },
+    "rees": {
+      "opposed_pct": 6.329521662103399,
+      "separate": 14.199585268934106,
+      "combined": 12.62600434667012
+    },
+    "swiss": {
+      "opposed_pct": 42.599452407795134,
+      "separate": 20.55361497857106,
+      "combined": 17.089264019363853
+    }
+  },
+  "0": {
+    "hikers": 103,
+    "targets": 358,
+    "cells": {
+      "personal": {
+        "median": 10.316,
+        "ci": [9.1, 12.26],
+        "p90": 24.406,
+        "under20": 6.704,
+        "gain_vs_first": 0.0,
+        "gain_ci": [0.0, 0.0]
+      },
+      "blend": {
+        "median": 10.316,
+        "ci": [9.1, 12.26],
+        "p90": 24.406,
+        "under20": 6.704,
+        "gain_vs_first": 0.0,
+        "gain_ci": [-0.0, 0.0],
+        "gain_vs_previous": 0.0,
+        "step_ci": [-0.0, 0.0]
+      },
+      "grade": {
+        "median": 10.628,
+        "ci": [9.72, 12.572],
+        "p90": 25.371,
+        "under20": 5.028,
+        "gain_vs_first": -0.312,
+        "gain_ci": [-1.353, 0.642],
+        "gain_vs_previous": -0.312,
+        "step_ci": [-1.353, 0.642]
+      },
+      "geometry": {
+        "median": 9.524,
+        "ci": [8.39, 10.746],
+        "p90": 24.942,
+        "under20": 6.425,
+        "gain_vs_first": 0.792,
+        "gain_ci": [-0.157, 2.104],
+        "gain_vs_previous": 1.104,
+        "step_ci": [0.107, 2.641]
+      },
+      "tags": {
+        "median": 9.524,
+        "ci": [8.317, 11.107],
+        "p90": 24.899,
+        "under20": 6.425,
+        "gain_vs_first": 0.793,
+        "gain_ci": [-0.258, 2.064],
+        "gain_vs_previous": 0.001,
+        "step_ci": [-0.652, 0.464]
+      },
+      "naismith": {
+        "median": 12.8,
+        "ci": [10.747, 14.811],
+        "p90": 29.941,
+        "under20": 12.849,
+        "gain_vs_first": -2.484,
+        "gain_ci": [-3.908, -0.787],
+        "gain_vs_previous": -3.276,
+        "step_ci": [-5.022, -1.453]
+      },
+      "langmuir": {
+        "median": 11.843,
+        "ci": [9.978, 13.203],
+        "p90": 28.689,
+        "under20": 10.056,
+        "gain_vs_first": -1.527,
+        "gain_ci": [-2.756, -0.07],
+        "gain_vs_previous": 0.957,
+        "step_ci": [-0.301, 2.205]
+      },
+      "tobler93": {
+        "median": 12.212,
+        "ci": [9.495, 13.92],
+        "p90": 26.992,
+        "under20": 13.966,
+        "gain_vs_first": -1.896,
+        "gain_ci": [-3.515, 0.655],
+        "gain_vs_previous": -0.37,
+        "step_ci": [-1.805, 1.746]
+      },
+      "rees": {
+        "median": 13.328,
+        "ci": [11.602, 14.784],
+        "p90": 34.376,
+        "under20": 5.307,
+        "gain_vs_first": -3.012,
+        "gain_ci": [-4.385, -1.122],
+        "gain_vs_previous": -1.116,
+        "step_ci": [-3.545, 1.2]
+      },
+      "swiss": {
+        "median": 18.675,
+        "ci": [15.074, 22.115],
+        "p90": 45.6,
+        "under20": 1.117,
+        "gain_vs_first": -8.359,
+        "gain_ci": [-11.864, -4.671],
+        "gain_vs_previous": -5.347,
+        "step_ci": [-8.51, -2.305]
+      },
+      "din": {
+        "median": 56.326,
+        "ci": [49.141, 61.961],
+        "p90": 100.41,
+        "under20": 0.0,
+        "gain_vs_first": -46.01,
+        "gain_ci": [-51.826, -38.519],
+        "gain_vs_previous": -37.651,
+        "step_ci": [-41.049, -32.735]
+      }
+    }
+  },
+  "1": {
+    "hikers": 103,
+    "targets": 358,
+    "cells": {
+      "personal": {
+        "median": 7.981,
+        "ci": [7.209, 8.981],
+        "p90": 22.438,
+        "under20": 6.983,
+        "gain_vs_first": 0.0,
+        "gain_ci": [0.0, 0.0]
+      },
+      "blend": {
+        "median": 8.331,
+        "ci": [7.434, 9.64],
+        "p90": 24.858,
+        "under20": 6.704,
+        "gain_vs_first": -0.349,
+        "gain_ci": [-1.423, 0.722],
+        "gain_vs_previous": -0.349,
+        "step_ci": [-1.423, 0.722]
+      },
+      "grade": {
+        "median": 8.621,
+        "ci": [7.749, 9.707],
+        "p90": 26.358,
+        "under20": 7.263,
+        "gain_vs_first": -0.64,
+        "gain_ci": [-1.579, 0.344],
+        "gain_vs_previous": -0.29,
+        "step_ci": [-0.906, 0.364]
+      },
+      "geometry": {
+        "median": 8.536,
+        "ci": [7.655, 10.136],
+        "p90": 23.526,
+        "under20": 6.704,
+        "gain_vs_first": -0.555,
+        "gain_ci": [-1.955, 0.532],
+        "gain_vs_previous": 0.085,
+        "step_ci": [-1.298, 1.132]
+      },
+      "tags": {
+        "median": 8.285,
+        "ci": [7.255, 9.997],
+        "p90": 24.919,
+        "under20": 6.425,
+        "gain_vs_first": -0.304,
+        "gain_ci": [-1.666, 0.704],
+        "gain_vs_previous": 0.251,
+        "step_ci": [-0.22, 0.821]
+      },
+      "naismith": {
+        "median": 10.068,
+        "ci": [9.241, 11.113],
+        "p90": 33.397,
+        "under20": 8.101,
+        "gain_vs_first": -2.086,
+        "gain_ci": [-2.998, -1.175],
+        "gain_vs_previous": -1.782,
+        "step_ci": [-2.915, -0.291]
+      },
+      "langmuir": {
+        "median": 9.941,
+        "ci": [8.569, 11.078],
+        "p90": 31.854,
+        "under20": 8.38,
+        "gain_vs_first": -1.959,
+        "gain_ci": [-2.966, -0.657],
+        "gain_vs_previous": 0.127,
+        "step_ci": [-0.78, 1.319]
+      },
+      "tobler93": {
+        "median": 9.092,
+        "ci": [8.002, 10.121],
+        "p90": 30.062,
+        "under20": 8.101,
+        "gain_vs_first": -1.111,
+        "gain_ci": [-2.073, 0.028],
+        "gain_vs_previous": 0.849,
+        "step_ci": [-0.406, 1.93]
+      },
+      "rees": {
+        "median": 9.915,
+        "ci": [8.338, 11.508],
+        "p90": 31.007,
+        "under20": 9.777,
+        "gain_vs_first": -1.934,
+        "gain_ci": [-3.211, -0.184],
+        "gain_vs_previous": -0.823,
+        "step_ci": [-1.905, 0.382]
+      },
+      "swiss": {
+        "median": 8.763,
+        "ci": [7.449, 9.898],
+        "p90": 31.216,
+        "under20": 7.263,
+        "gain_vs_first": -0.782,
+        "gain_ci": [-1.887, 0.489],
+        "gain_vs_previous": 1.152,
+        "step_ci": [-0.247, 2.318]
+      },
+      "din": {
+        "median": 10.862,
+        "ci": [9.737, 13.034],
+        "p90": 31.348,
+        "under20": 8.38,
+        "gain_vs_first": -2.88,
+        "gain_ci": [-4.779, -1.534],
+        "gain_vs_previous": -2.099,
+        "step_ci": [-3.523, -0.97]
+      }
+    }
+  },
+  "2": {
+    "hikers": 103,
+    "targets": 358,
+    "cells": {
+      "personal": {
+        "median": 7.278,
+        "ci": [6.572, 8.209],
+        "p90": 20.717,
+        "under20": 6.704,
+        "gain_vs_first": 0.0,
+        "gain_ci": [0.0, 0.0]
+      },
+      "blend": {
+        "median": 8.092,
+        "ci": [7.25, 9.24],
+        "p90": 22.419,
+        "under20": 5.866,
+        "gain_vs_first": -0.814,
+        "gain_ci": [-1.897, 0.162],
+        "gain_vs_previous": -0.814,
+        "step_ci": [-1.897, 0.162]
+      },
+      "grade": {
+        "median": 8.83,
+        "ci": [7.604, 9.765],
+        "p90": 22.724,
+        "under20": 6.145,
+        "gain_vs_first": -1.552,
+        "gain_ci": [-2.435, -0.357],
+        "gain_vs_previous": -0.738,
+        "step_ci": [-1.317, 0.01]
+      },
+      "geometry": {
+        "median": 7.744,
+        "ci": [7.179, 9.208],
+        "p90": 22.121,
+        "under20": 4.749,
+        "gain_vs_first": -0.466,
+        "gain_ci": [-1.729, 0.397],
+        "gain_vs_previous": 1.086,
+        "step_ci": [-0.263, 1.922]
+      },
+      "tags": {
+        "median": 7.88,
+        "ci": [7.105, 9.161],
+        "p90": 21.681,
+        "under20": 5.307,
+        "gain_vs_first": -0.602,
+        "gain_ci": [-1.684, 0.487],
+        "gain_vs_previous": -0.136,
+        "step_ci": [-0.426, 0.587]
+      },
+      "naismith": {
+        "median": 9.226,
+        "ci": [7.804, 10.601],
+        "p90": 31.373,
+        "under20": 6.983,
+        "gain_vs_first": -1.948,
+        "gain_ci": [-3.189, -0.547],
+        "gain_vs_previous": -1.346,
+        "step_ci": [-2.5, -0.119]
+      },
+      "langmuir": {
+        "median": 8.729,
+        "ci": [8.114, 9.774],
+        "p90": 29.265,
+        "under20": 6.983,
+        "gain_vs_first": -1.451,
+        "gain_ci": [-2.42, -0.626],
+        "gain_vs_previous": 0.497,
+        "step_ci": [-0.614, 1.373]
+      },
+      "tobler93": {
+        "median": 8.558,
+        "ci": [7.606, 9.728],
+        "p90": 26.531,
+        "under20": 6.704,
+        "gain_vs_first": -1.28,
+        "gain_ci": [-2.286, -0.251],
+        "gain_vs_previous": 0.171,
+        "step_ci": [-0.64, 1.155]
+      },
+      "rees": {
+        "median": 9.914,
+        "ci": [8.744, 11.07],
+        "p90": 26.551,
+        "under20": 8.38,
+        "gain_vs_first": -2.636,
+        "gain_ci": [-3.663, -1.317],
+        "gain_vs_previous": -1.356,
+        "step_ci": [-2.18, -0.296]
+      },
+      "swiss": {
+        "median": 8.656,
+        "ci": [7.175, 9.782],
+        "p90": 27.15,
+        "under20": 5.866,
+        "gain_vs_first": -1.378,
+        "gain_ci": [-2.542, 0.04],
+        "gain_vs_previous": 1.258,
+        "step_ci": [0.267, 2.467]
+      },
+      "din": {
+        "median": 9.361,
+        "ci": [8.369, 10.518],
+        "p90": 28.608,
+        "under20": 8.38,
+        "gain_vs_first": -2.083,
+        "gain_ci": [-3.288, -0.773],
+        "gain_vs_previous": -0.705,
+        "step_ci": [-1.853, 0.277]
+      }
+    }
+  },
+  "5": {
+    "hikers": 103,
+    "targets": 358,
+    "cells": {
+      "personal": {
+        "median": 6.967,
+        "ci": [5.689, 7.815],
+        "p90": 18.928,
+        "under20": 5.028,
+        "gain_vs_first": 0.0,
+        "gain_ci": [0.0, 0.0]
+      },
+      "blend": {
+        "median": 8.063,
+        "ci": [7.212, 9.045],
+        "p90": 20.465,
+        "under20": 4.469,
+        "gain_vs_first": -1.096,
+        "gain_ci": [-2.02, -0.366],
+        "gain_vs_previous": -1.096,
+        "step_ci": [-2.02, -0.366]
+      },
+      "grade": {
+        "median": 8.815,
+        "ci": [7.501, 9.694],
+        "p90": 21.484,
+        "under20": 5.028,
+        "gain_vs_first": -1.849,
+        "gain_ci": [-2.799, -0.824],
+        "gain_vs_previous": -0.752,
+        "step_ci": [-1.268, 0.117]
+      },
+      "geometry": {
+        "median": 7.732,
+        "ci": [6.649, 9.001],
+        "p90": 20.376,
+        "under20": 3.631,
+        "gain_vs_first": -0.765,
+        "gain_ci": [-2.171, 0.096],
+        "gain_vs_previous": 1.083,
+        "step_ci": [-0.302, 1.984]
+      },
+      "tags": {
+        "median": 7.836,
+        "ci": [6.949, 9.297],
+        "p90": 19.894,
+        "under20": 3.352,
+        "gain_vs_first": -0.869,
+        "gain_ci": [-2.255, 0.026],
+        "gain_vs_previous": -0.104,
+        "step_ci": [-0.575, 0.44]
+      },
+      "naismith": {
+        "median": 9.151,
+        "ci": [7.884, 10.678],
+        "p90": 27.473,
+        "under20": 5.866,
+        "gain_vs_first": -2.185,
+        "gain_ci": [-3.605, -0.983],
+        "gain_vs_previous": -1.316,
+        "step_ci": [-2.621, -0.011]
+      },
+      "langmuir": {
+        "median": 8.26,
+        "ci": [7.531, 9.314],
+        "p90": 25.073,
+        "under20": 5.866,
+        "gain_vs_first": -1.294,
+        "gain_ci": [-2.622, -0.477],
+        "gain_vs_previous": 0.891,
+        "step_ci": [-0.152, 2.092]
+      },
+      "tobler93": {
+        "median": 8.042,
+        "ci": [6.934, 9.018],
+        "p90": 24.753,
+        "under20": 4.469,
+        "gain_vs_first": -1.075,
+        "gain_ci": [-2.201, -0.121],
+        "gain_vs_previous": 0.218,
+        "step_ci": [-0.645, 1.355]
+      },
+      "rees": {
+        "median": 8.7,
+        "ci": [7.407, 9.868],
+        "p90": 25.949,
+        "under20": 6.145,
+        "gain_vs_first": -1.734,
+        "gain_ci": [-3.147, -0.594],
+        "gain_vs_previous": -0.658,
+        "step_ci": [-1.592, 0.121]
+      },
+      "swiss": {
+        "median": 8.292,
+        "ci": [7.087, 9.296],
+        "p90": 23.036,
+        "under20": 4.469,
+        "gain_vs_first": -1.325,
+        "gain_ci": [-2.627, -0.117],
+        "gain_vs_previous": 0.408,
+        "step_ci": [-0.494, 1.567]
+      },
+      "din": {
+        "median": 9.495,
+        "ci": [8.256, 10.879],
+        "p90": 25.59,
+        "under20": 6.145,
+        "gain_vs_first": -2.529,
+        "gain_ci": [-4.225, -1.186],
+        "gain_vs_previous": -1.203,
+        "step_ci": [-2.475, -0.22]
+      }
+    }
+  },
+  "10": {
+    "hikers": 103,
+    "targets": 358,
+    "cells": {
+      "personal": {
+        "median": 6.839,
+        "ci": [5.859, 7.688],
+        "p90": 18.088,
+        "under20": 5.028,
+        "gain_vs_first": 0.0,
+        "gain_ci": [0.0, 0.0]
+      },
+      "blend": {
+        "median": 7.993,
+        "ci": [6.664, 8.742],
+        "p90": 19.576,
+        "under20": 3.073,
+        "gain_vs_first": -1.154,
+        "gain_ci": [-1.856, 0.2],
+        "gain_vs_previous": -1.154,
+        "step_ci": [-1.856, 0.2]
+      },
+      "grade": {
+        "median": 8.629,
+        "ci": [7.537, 9.932],
+        "p90": 20.818,
+        "under20": 3.352,
+        "gain_vs_first": -1.79,
+        "gain_ci": [-2.876, -0.737],
+        "gain_vs_previous": -0.636,
+        "step_ci": [-1.502, -0.219]
+      },
+      "geometry": {
+        "median": 7.245,
+        "ci": [6.259, 8.959],
+        "p90": 20.467,
+        "under20": 3.631,
+        "gain_vs_first": -0.406,
+        "gain_ci": [-1.765, 0.801],
+        "gain_vs_previous": 1.384,
+        "step_ci": [0.06, 2.505]
+      },
+      "tags": {
+        "median": 7.455,
+        "ci": [6.423, 8.747],
+        "p90": 19.71,
+        "under20": 2.793,
+        "gain_vs_first": -0.616,
+        "gain_ci": [-1.652, 0.417],
+        "gain_vs_previous": -0.21,
+        "step_ci": [-0.785, 0.45]
+      },
+      "naismith": {
+        "median": 9.688,
+        "ci": [7.961, 10.396],
+        "p90": 26.059,
+        "under20": 6.983,
+        "gain_vs_first": -2.848,
+        "gain_ci": [-3.548, -1.391],
+        "gain_vs_previous": -2.232,
+        "step_ci": [-2.921, -0.795]
+      },
+      "langmuir": {
+        "median": 8.583,
+        "ci": [7.221, 9.434],
+        "p90": 23.259,
+        "under20": 5.587,
+        "gain_vs_first": -1.744,
+        "gain_ci": [-2.611, -0.322],
+        "gain_vs_previous": 1.104,
+        "step_ci": [0.019, 2.04]
+      },
+      "tobler93": {
+        "median": 7.816,
+        "ci": [6.983, 8.756],
+        "p90": 23.367,
+        "under20": 4.749,
+        "gain_vs_first": -0.977,
+        "gain_ci": [-1.879, 0.082],
+        "gain_vs_previous": 0.767,
+        "step_ci": [-0.623, 1.775]
+      },
+      "rees": {
+        "median": 8.195,
+        "ci": [7.42, 9.545],
+        "p90": 25.084,
+        "under20": 5.307,
+        "gain_vs_first": -1.356,
+        "gain_ci": [-2.583, -0.373],
+        "gain_vs_previous": -0.379,
+        "step_ci": [-1.281, 0.355]
+      },
+      "swiss": {
+        "median": 7.986,
+        "ci": [6.936, 9.06],
+        "p90": 22.277,
+        "under20": 4.749,
+        "gain_vs_first": -1.147,
+        "gain_ci": [-2.08, -0.099],
+        "gain_vs_previous": 0.209,
+        "step_ci": [-0.687, 1.319]
+      },
+      "din": {
+        "median": 9.771,
+        "ci": [8.467, 10.782],
+        "p90": 26.379,
+        "under20": 5.866,
+        "gain_vs_first": -2.932,
+        "gain_ci": [-4.149, -1.504],
+        "gain_vs_previous": -1.785,
+        "step_ci": [-2.825, -0.786]
+      }
+    }
+  }
+}

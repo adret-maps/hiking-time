@@ -1,0 +1,279 @@
+{
+  "difficulty": {
+    "factors": {
+      "T2": {
+        "factor": 1.0172098275800925,
+        "uploaders": 72,
+        "pieces": 15015
+      },
+      "T1": {
+        "factor": 0.9888101141173299,
+        "uploaders": 57,
+        "pieces": 6361
+      },
+      "T4plus": {
+        "factor": 1.0664152163958203,
+        "uploaders": 23,
+        "pieces": 1227
+      },
+      "T3": {
+        "factor": 1.0596148018695855,
+        "uploaders": 35,
+        "pieces": 2558
+      }
+    },
+    "coverage": 0.02338416962577455,
+    "all": {
+      "hikers": 318,
+      "targets": 2364,
+      "cells": {
+        "original": {
+          "median": 10.321,
+          "ci": [9.152, 11.584],
+          "p90": 24.224,
+          "under20": 8.46,
+          "gain_vs_first": 0.0,
+          "gain_ci": [0.0, 0.0]
+        },
+        "adjusted": {
+          "median": 10.323,
+          "ci": [9.152, 11.584],
+          "p90": 24.199,
+          "under20": 8.418,
+          "gain_vs_first": -0.002,
+          "gain_ci": [-0.109, 0.075],
+          "gain_vs_previous": -0.002,
+          "step_ci": [-0.109, 0.075]
+        }
+      }
+    },
+    "subset": {
+      "hikers": 36,
+      "targets": 84,
+      "cells": {
+        "original": {
+          "median": 9.604,
+          "ci": [8.023, 12.228],
+          "p90": 26.363,
+          "under20": 14.286,
+          "gain_vs_first": 0.0,
+          "gain_ci": [0.0, 0.0]
+        },
+        "adjusted": {
+          "median": 10.134,
+          "ci": [7.331, 12.675],
+          "p90": 25.621,
+          "under20": 13.095,
+          "gain_vs_first": -0.53,
+          "gain_ci": [-1.8, 1.727],
+          "gain_vs_previous": -0.53,
+          "step_ci": [-1.8, 1.727]
+        }
+      }
+    }
+  },
+  "surface": {
+    "factors": {
+      "natural": {
+        "factor": 1.0016693689030578,
+        "uploaders": 72,
+        "pieces": 11650
+      },
+      "hard": {
+        "factor": 0.8957534363177454,
+        "uploaders": 59,
+        "pieces": 4350
+      },
+      "rock": {
+        "factor": 1.066912226230128,
+        "uploaders": 20,
+        "pieces": 499
+      },
+      "gravel": {
+        "factor": 0.9522961655639824,
+        "uploaders": 54,
+        "pieces": 2867
+      }
+    },
+    "coverage": 0.018502625798171784,
+    "all": {
+      "hikers": 318,
+      "targets": 2364,
+      "cells": {
+        "original": {
+          "median": 10.321,
+          "ci": [9.152, 11.584],
+          "p90": 24.224,
+          "under20": 8.46,
+          "gain_vs_first": 0.0,
+          "gain_ci": [0.0, 0.0]
+        },
+        "adjusted": {
+          "median": 10.272,
+          "ci": [9.147, 11.582],
+          "p90": 24.224,
+          "under20": 8.46,
+          "gain_vs_first": 0.048,
+          "gain_ci": [-0.025, 0.134],
+          "gain_vs_previous": 0.048,
+          "step_ci": [-0.025, 0.134]
+        }
+      }
+    },
+    "subset": {
+      "hikers": 35,
+      "targets": 85,
+      "cells": {
+        "original": {
+          "median": 8.842,
+          "ci": [7.501, 11.584],
+          "p90": 26.213,
+          "under20": 12.941,
+          "gain_vs_first": 0.0,
+          "gain_ci": [0.0, 0.0]
+        },
+        "adjusted": {
+          "median": 8.292,
+          "ci": [6.218, 10.536],
+          "p90": 25.866,
+          "under20": 12.941,
+          "gain_vs_first": 0.55,
+          "gain_ci": [-0.176, 1.897],
+          "gain_vs_previous": 0.55,
+          "step_ci": [-0.176, 1.897]
+        }
+      }
+    }
+  },
+  "progress": {
+    "factors": {
+      "early": {
+        "factor": 1.0054798931229811,
+        "uploaders": 656,
+        "pieces": 366607
+      },
+      "after3h": {
+        "factor": 0.9908630980424655,
+        "uploaders": 386,
+        "pieces": 239488
+      }
+    },
+    "coverage": 1.0,
+    "all": {
+      "hikers": 318,
+      "targets": 2364,
+      "cells": {
+        "original": {
+          "median": 10.321,
+          "ci": [9.152, 11.584],
+          "p90": 24.224,
+          "under20": 8.46,
+          "gain_vs_first": 0.0,
+          "gain_ci": [0.0, 0.0]
+        },
+        "adjusted": {
+          "median": 10.284,
+          "ci": [9.192, 11.491],
+          "p90": 24.353,
+          "under20": 7.699,
+          "gain_vs_first": 0.037,
+          "gain_ci": [-0.14, 0.186],
+          "gain_vs_previous": 0.037,
+          "step_ci": [-0.14, 0.186]
+        }
+      }
+    },
+    "subset": {
+      "hikers": 190,
+      "targets": 1168,
+      "cells": {
+        "original": {
+          "median": 9.613,
+          "ci": [8.393, 10.913],
+          "p90": 24.32,
+          "under20": 6.25,
+          "gain_vs_first": 0.0,
+          "gain_ci": [0.0, 0.0]
+        },
+        "adjusted": {
+          "median": 9.641,
+          "ci": [8.376, 10.816],
+          "p90": 24.382,
+          "under20": 5.993,
+          "gain_vs_first": -0.028,
+          "gain_ci": [-0.158, 0.186],
+          "gain_vs_previous": -0.028,
+          "step_ci": [-0.158, 0.186]
+        }
+      }
+    }
+  },
+  "altitude": {
+    "factors": {
+      "mid": {
+        "factor": 1.01449427488335,
+        "uploaders": 481,
+        "pieces": 226529
+      },
+      "high": {
+        "factor": 1.0605995597232363,
+        "uploaders": 189,
+        "pieces": 34429
+      },
+      "low": {
+        "factor": 0.9817254585564041,
+        "uploaders": 578,
+        "pieces": 345137
+      }
+    },
+    "coverage": 1.0,
+    "all": {
+      "hikers": 318,
+      "targets": 2364,
+      "cells": {
+        "original": {
+          "median": 10.321,
+          "ci": [9.152, 11.584],
+          "p90": 24.224,
+          "under20": 8.46,
+          "gain_vs_first": 0.0,
+          "gain_ci": [0.0, 0.0]
+        },
+        "adjusted": {
+          "median": 9.99,
+          "ci": [8.997, 11.206],
+          "p90": 23.792,
+          "under20": 8.249,
+          "gain_vs_first": 0.33,
+          "gain_ci": [-0.06, 0.633],
+          "gain_vs_previous": 0.33,
+          "step_ci": [-0.06, 0.633]
+        }
+      }
+    },
+    "subset": {
+      "hikers": 99,
+      "targets": 479,
+      "cells": {
+        "original": {
+          "median": 9.992,
+          "ci": [8.138, 12.254],
+          "p90": 23.183,
+          "under20": 8.768,
+          "gain_vs_first": 0.0,
+          "gain_ci": [0.0, 0.0]
+        },
+        "adjusted": {
+          "median": 9.393,
+          "ci": [7.471, 11.341],
+          "p90": 22.682,
+          "under20": 5.846,
+          "gain_vs_first": 0.599,
+          "gain_ci": [-0.322, 1.699],
+          "gain_vs_previous": 0.599,
+          "step_ci": [-0.322, 1.699]
+        }
+      }
+    }
+  }
+}

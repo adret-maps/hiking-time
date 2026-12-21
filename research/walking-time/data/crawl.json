@@ -1,0 +1,117 @@
+{
+  "source": "data/track_lab/crawl_counts.py",
+  "regions": {
+    "aosta": {
+      "tiles": 10,
+      "identifiable": 1423,
+      "candidates": 873,
+      "fetched": 754,
+      "first": "2026-10-17",
+      "last": "2026-10-18"
+    },
+    "piemonte_n": {
+      "tiles": 16,
+      "identifiable": 1652,
+      "candidates": 917,
+      "fetched": 701,
+      "first": "2026-10-18",
+      "last": "2026-10-18"
+    },
+    "piemonte_w": {
+      "tiles": 24,
+      "identifiable": 2872,
+      "candidates": 1291,
+      "fetched": 1049,
+      "first": "2026-10-18",
+      "last": "2026-12-04"
+    },
+    "lombardia": {
+      "tiles": 32,
+      "identifiable": 3225,
+      "candidates": 1635,
+      "fetched": 1418,
+      "first": "2026-12-04",
+      "last": "2026-12-04"
+    },
+    "trentino_aa": {
+      "tiles": 54,
+      "identifiable": 9236,
+      "candidates": 4148,
+      "fetched": 3393,
+      "first": "2026-12-04",
+      "last": "2026-12-04"
+    },
+    "dolomiti_est": {
+      "tiles": 18,
+      "identifiable": 2151,
+      "candidates": 761,
+      "fetched": 635,
+      "first": "2026-12-04",
+      "last": "2026-12-04"
+    },
+    "apennines_n": {
+      "tiles": 24,
+      "identifiable": 3804,
+      "candidates": 1262,
+      "fetched": 1093,
+      "first": "2026-12-04",
+      "last": "2026-12-05"
+    },
+    "apennines_c": {
+      "tiles": 30,
+      "identifiable": 3110,
+      "candidates": 1186,
+      "fetched": 970,
+      "first": "2026-12-05",
+      "last": "2026-12-05"
+    },
+    "ch_alps": {
+      "tiles": 60,
+      "identifiable": 4886,
+      "candidates": 2413,
+      "fetched": 1070,
+      "first": "2026-12-05",
+      "last": "2026-12-05"
+    },
+    "fr_alps": {
+      "tiles": 45,
+      "identifiable": 3028,
+      "candidates": 1689,
+      "fetched": 1082,
+      "first": "2026-12-05",
+      "last": "2026-12-05"
+    },
+    "at_tirol": {
+      "tiles": 36,
+      "identifiable": 2573,
+      "candidates": 1034,
+      "fetched": 646,
+      "first": "2026-12-05",
+      "last": "2026-12-15"
+    },
+    "de_bavaria": {
+      "tiles": 24,
+      "identifiable": 2130,
+      "candidates": 785,
+      "fetched": 400,
+      "first": "2026-12-15",
+      "last": "2026-12-15"
+    },
+    "at_east": {
+      "tiles": 60,
+      "identifiable": 5054,
+      "candidates": 1270,
+      "fetched": 980,
+      "first": "2026-12-15",
+      "last": "2026-12-16"
+    },
+    "si_julian": {
+      "tiles": 12,
+      "identifiable": 573,
+      "candidates": 194,
+      "fetched": 122,
+      "first": "2026-12-16",
+      "last": "2026-12-16"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint and identify the repository commit used."
+title: "How long is this hike? Personalising moving-time estimates from earlier GPS recordings"
+type: software
+license: MIT
+authors:
+  - family-names: Treves
+    given-names: Mathieu
+    orcid: "https://orcid.org/0009-0008-4408-8776"
+repository-code: "https://github.com/adret-maps/hiking-time"
+version: 1.0.0
+date-released: 2026-12-21
+keywords:
+  - hiking
+  - moving time
+  - GPS
+  - OpenStreetMap

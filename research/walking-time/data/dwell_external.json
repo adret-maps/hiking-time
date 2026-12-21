@@ -1,0 +1,84 @@
+{
+  "hikers": 17,
+  "targets": 17,
+  "cells": {
+    "candidate": {
+      "median": 9.099,
+      "ci": [2.769, 12.927],
+      "p90": 22.505,
+      "under20": 0.0,
+      "gain_vs_first": 0.0,
+      "gain_ci": [0.0, 0.0]
+    },
+    "previous": {
+      "median": 7.625,
+      "ci": [1.676, 15.379],
+      "p90": 24.086,
+      "under20": 0.0,
+      "gain_vs_first": 1.475,
+      "gain_ci": [-2.451, 1.529],
+      "gain_vs_previous": 1.475,
+      "step_ci": [-2.451, 1.529]
+    },
+    "naismith": {
+      "median": 11.351,
+      "ci": [3.976, 15.198],
+      "p90": 22.107,
+      "under20": 0.0,
+      "gain_vs_first": -2.252,
+      "gain_ci": [-5.577, 3.057],
+      "gain_vs_previous": -3.726,
+      "step_ci": [-6.674, 2.353]
+    },
+    "langmuir": {
+      "median": 11.309,
+      "ci": [7.007, 20.509],
+      "p90": 21.17,
+      "under20": 5.882,
+      "gain_vs_first": -2.21,
+      "gain_ci": [-8.039, 0.197],
+      "gain_vs_previous": 0.041,
+      "step_ci": [-5.907, 2.726]
+    },
+    "tobler93": {
+      "median": 11.834,
+      "ci": [9.632, 17.022],
+      "p90": 20.993,
+      "under20": 11.765,
+      "gain_vs_first": -2.735,
+      "gain_ci": [-11.616, 2.226],
+      "gain_vs_previous": -0.525,
+      "step_ci": [-5.713, 8.675]
+    },
+    "rees": {
+      "median": 10.526,
+      "ci": [5.843, 16.122],
+      "p90": 19.354,
+      "under20": 0.0,
+      "gain_vs_first": -1.427,
+      "gain_ci": [-10.379, 3.256],
+      "gain_vs_previous": 1.308,
+      "step_ci": [-5.268, 6.981]
+    },
+    "swiss": {
+      "median": 8.03,
+      "ci": [4.715, 28.84],
+      "p90": 34.791,
+      "under20": 0.0,
+      "gain_vs_first": 1.069,
+      "gain_ci": [-18.171, 4.013],
+      "gain_vs_previous": 2.496,
+      "step_ci": [-13.222, 8.467]
+    },
+    "din_hike": {
+      "median": 39.946,
+      "ci": [25.965, 65.685],
+      "p90": 75.367,
+      "under20": 0.0,
+      "gain_vs_first": -30.846,
+      "gain_ci": [-56.28, -18.752],
+      "gain_vs_previous": -31.916,
+      "step_ci": [-41.637, -19.5]
+    }
+  }
+}
