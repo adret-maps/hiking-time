@@ -2,7 +2,7 @@
 
 ## What the repository contains
 
-The [December 2026 snapshot](research/walking-time/data) consists of 16 JSON files. The main sample contains 6,903 live OpenStreetMap recordings, 1,365 from the 2013 archive and 5,194 from hikr.org. The analysis retained 1,498,292 pieces of 100 m each. Only summary data are distributed.
+The [December 2026 snapshot](research/walking-time/data) consists of 17 JSON files. The main sample contains 6,903 live OpenStreetMap recordings, 1,365 from the 2013 archive and 5,194 from hikr.org. The analysis retained 1,498,292 pieces of 100 m each. Only summary data are distributed.
 
 | File in `research/walking-time/data/` | Contents                                                                                        |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -22,10 +22,11 @@ The [December 2026 snapshot](research/walking-time/data) consists of 16 JSON fil
 | `dwell_levels.json`                   | Sensitivity to planner pace settings                                                            |
 | `dwell_external.json`                 | Subsequent OpenStreetMap sample from 17 new accounts                                            |
 | `dwell_low.json`                      | Lower-relief sensitivity sample of 49 hikes from 43 accounts                                    |
+| `sensitivity.json`                    | Exponent and speed-filter checks on an earlier cohort of 6,373 hikes from 977 uploaders         |
 
 In the score tables, `targets` counts evaluated hikes and `hikers` counts distinct uploaders. `median` and `p90` summarise absolute relative error in percent. `under20` is the percentage of predictions more than 20% short. The main `ci` intervals use 1,000 bootstrap resamples of uploaders. Gains use percentage points, with positive values indicating improvement.
 
-The frozen model pairs `names` with `p` in order. Grades are signed rise over horizontal distance, clipped to ±0.6. Elevations are metres. The three rates are flat speed in km/h (`vref`), climb in m/h (`vu0`) and descent in m/h (`vd0`). The three `sd` values are prior widths on their natural logs. The model returns hours per 100 m piece. See [the synthetic example](data/track_lab/example.py).
+The frozen model pairs `names` with `p` in order. Grades are signed rise over horizontal distance, clipped to ±0.6. Elevations are metres. The three rates are flat speed in km/h (`vref`), climb in m/h (`vu0`) and descent in m/h (`vd0`). The three `sd` values are prior widths on their natural logs. The model returns hours per 100 m piece. In `sensitivity.json`, each `fits` vector lists the flat, climb and descent rates, the climb adjustment, the altitude coefficient and, for the blend, the exponent. See [the synthetic example](data/track_lab/example.py).
 
 ## Inputs for a new study
 
