@@ -92,6 +92,89 @@
       }
     }
   },
+  "rule_scales": {
+    "blend": 1.0094737528908109,
+    "tobler93": 1.0507117778991362,
+    "naismith": 1.0379783626386077,
+    "langmuir": 1.0219146093916462,
+    "rees": 0.9409584542071759,
+    "swiss": 0.8579532939518595,
+    "din": 0.6438290251723138
+  },
+  "scaled_rules": {
+    "hikers": 981,
+    "targets": 6209,
+    "cells": {
+      "blend": {
+        "median": 10.906,
+        "ci": [10.183, 11.76],
+        "p90": 25.507,
+        "under20": 8.874,
+        "gain_vs_first": 0.0,
+        "gain_ci": [0.0, 0.0]
+      },
+      "tobler93": {
+        "median": 11.517,
+        "ci": [10.79, 12.36],
+        "p90": 28.381,
+        "under20": 9.438,
+        "gain_vs_first": -0.611,
+        "gain_ci": [-1.349, 0.161],
+        "gain_vs_previous": -0.611,
+        "step_ci": [-1.349, 0.161]
+      },
+      "naismith": {
+        "median": 12.608,
+        "ci": [11.576, 13.893],
+        "p90": 31.911,
+        "under20": 11.161,
+        "gain_vs_first": -1.702,
+        "gain_ci": [-2.708, -0.826],
+        "gain_vs_previous": -1.091,
+        "step_ci": [-2.218, -0.164]
+      },
+      "langmuir": {
+        "median": 12.323,
+        "ci": [11.324, 13.368],
+        "p90": 31.093,
+        "under20": 10.614,
+        "gain_vs_first": -1.417,
+        "gain_ci": [-2.212, -0.604],
+        "gain_vs_previous": 0.285,
+        "step_ci": [-0.114, 0.814]
+      },
+      "rees": {
+        "median": 12.309,
+        "ci": [11.281, 13.158],
+        "p90": 30.514,
+        "under20": 11.419,
+        "gain_vs_first": -1.403,
+        "gain_ci": [-2.365, -0.296],
+        "gain_vs_previous": 0.014,
+        "step_ci": [-1.064, 1.195]
+      },
+      "swiss": {
+        "median": 11.518,
+        "ci": [10.848, 12.374],
+        "p90": 28.926,
+        "under20": 9.969,
+        "gain_vs_first": -0.613,
+        "gain_ci": [-1.385, 0.09],
+        "gain_vs_previous": 0.791,
+        "step_ci": [0.073, 1.367]
+      },
+      "din": {
+        "median": 12.797,
+        "ci": [12.065, 13.559],
+        "p90": 32.098,
+        "under20": 12.176,
+        "gain_vs_first": -1.891,
+        "gain_ci": [-2.754, -1.007],
+        "gain_vs_previous": -1.278,
+        "step_ci": [-1.578, -0.944]
+      }
+    }
+  },
   "cancellation": {
     "blend": {
       "opposed_pct": 11.8698663230794,

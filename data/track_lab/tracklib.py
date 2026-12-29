@@ -328,16 +328,38 @@ def fill_gaps(e):
 
 
 TRAIL_NOISE_M = 3  # trailPhysics.ts ELEV_NOISE_THRESHOLD_M
-RECORD_STEP_M = 50  # recordingClimb.ts RECORDING_DEM_STEP_M (10 before 2026-10-18)
-RECORD_BAND_M = 5  # recordingClimb.ts RECORDING_CLIMB_BAND_M (3 before 2026-10-18)
+RECORD_STEP_M = 50  # climbRules.ts RECORDING_DEM_STEP_M (10 before 2026-10-18)
+RECORD_BAND_M = 5  # climbRules.ts RECORDING_CLIMB_BAND_M (3 before 2026-10-18)
+RECORD_APART_M = 40  # climbRules.ts RECORDING_DEM_APART_M (none before 2026-12-27)
 RECORD_MAX_POINTS = 2000
 PLAN_STEP_M = 50  # elevationSamplingController ELEVATION_STEP_M
 
 
-def dem_gain(dem, segments, step_m=RECORD_STEP_M, threshold=RECORD_BAND_M, max_points=RECORD_MAX_POINTS, round_m=True):
+def counted_samples(rs, apart_m):
+    """climbRules.ts countedSamples: the indices of the first sample, each one
+    `apart_m` or more from the last taken, and the end (the wander of a stop
+    left out)."""
+    keep = [0]
+    for i in range(1, len(rs)):
+        a, b = rs[keep[-1]], rs[i]
+        if i == len(rs) - 1 or haversine_m(a[0], a[1], b[0], b[1]) >= apart_m:
+            keep.append(i)
+    return keep
+
+
+def dem_gain(
+    dem,
+    segments,
+    step_m=RECORD_STEP_M,
+    threshold=RECORD_BAND_M,
+    max_points=RECORD_MAX_POINTS,
+    round_m=True,
+    apart_m=RECORD_APART_M,
+):
     """recordingClimb.demTrack: each segment resampled, sampled on the DEM
     (rounded to the metre, as the API answers), counted with the trails'
-    hysteresis. (up, down) or None when a segment has no DEM."""
+    hysteresis on the samples `apart_m` from each other (0: all of them, as a
+    planned route's). (up, down) or None when a segment has no DEM."""
     up = down = 0.0
     any_ok = False
     for seg in segments:
@@ -351,6 +373,8 @@ def dem_gain(dem, segments, step_m=RECORD_STEP_M, threshold=RECORD_BAND_M, max_p
             return None
         if round_m:
             e = np.round(e)
+        if apart_m > 0:
+            e = e[counted_samples(rs, apart_m)]
         u, d = hysteresis(e, threshold)
         up += u
         down += d

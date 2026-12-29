@@ -10,6 +10,8 @@ from dwell_prior import estimate
 from validation import bootstrap, interval, scores
 
 PROGRESS = np.array([0.05, 0.2, 0.4, 0.6, 0.8])
+# Predicted hours, known before departure. Observed duration would select on the error itself.
+DURATION = {"under2": 0, "2to3": 2, "3to4.5": 3, "4.5to6": 4.5, "over6": 6}
 
 
 def remaining(pred, real):
@@ -78,6 +80,48 @@ def repeat(d, h):
                 median=float(np.median(v)),
                 ci=interval(bootstrap(u, v)),
             )
+    return out
+
+
+def history_checks(h, d, config):
+    """Rescore the histories without repeated routes, then with other uploaders' recordings."""
+    profiles = {}
+
+    def profile(i):
+        if i not in profiles:
+            e = d["elev"][h.a[i] : h.b[i]]
+            grid = np.interp(np.linspace(0, 1, 50), np.linspace(0, 1, len(e)), e)
+            profiles[i] = (h.n[i], grid)
+        return profiles[i]
+
+    def same_route(i, j, length_tol, tolerance):
+        # The day_floor rule, in either direction.
+        (n, p), (m, q) = profile(i), profile(j)
+        gap = min(np.mean(np.abs(p - q)), np.mean(np.abs(p - q[::-1])))
+        return abs(n - m) <= length_tol * n and gap < tolerance
+
+    pool = h[h.test == 2]
+    out = {}
+    for key, depths in [("chronological", st.DEPTHS), ("first_pair", (0, 1))]:
+        cases = st.groups[key]
+        users = np.array([h.at[i, "uid"] for i, _ in cases])
+        r = st.curve(config, cases, depths)
+        out[key] = {}
+        for name, rule in [("no_repeats", (0.05, 30)), ("no_similar", (0.15, 75))]:
+            keep = [not any(same_route(i, j, *rule) for j in ids) for i, ids in cases]
+            out[key][name] = st.summary(users[keep], r[keep], depths)
+        # Same source and region where ten other uploaders exist, else the same source.
+        rng = np.random.default_rng(42)
+        swapped, local = [], 0
+        for i, ids in cases:
+            others = pool[(pool.uid != h.uid[i]) & (pool.source == h.source[i])]
+            near = others[others.region == h.region[i]]
+            if near.uid.nunique() >= 10:
+                others, local = near, local + 1
+            chosen = rng.permutation(others.uid.unique())[: len(ids)]
+            swapped.append((i, [rng.choice(others.index[others.uid == u]) for u in chosen]))
+        out[key]["other_uploaders"] = st.summary(users, st.curve(config, swapped, depths), depths)
+        out[key]["other_uploaders"]["same_region_pct"] = round(100 * local / len(cases), 1)
     return out
 
 
@@ -156,7 +200,10 @@ def diagnostics(h, d, config):
             float(np.mean(np.abs(r[test] - 1) > c / 100) * 100) for c in cutoffs
         ]
     out["groups"] = {}
-    for key in ["source", "dem_src", "region"]:
+    signed = 100 * (np.asarray(ratios["blend"]) - 1)
+    hours = ratios["blend"] * total
+    h = h.assign(duration=np.array(list(DURATION))[np.digitize(hours, list(DURATION.values())) - 1])
+    for key in ["source", "dem_src", "region", "duration"]:
         out["groups"][key] = {}
         for name, sub in h.groupby(key):
             hold = sub[sub.test == 2]
@@ -167,6 +214,8 @@ def diagnostics(h, d, config):
                 hikes=len(sub),
                 hikers=sub.uid.nunique(),
                 pieces=int(sub.n.sum()),
+                signed=float(np.median(signed[i])),
+                signed_ci=interval(bootstrap(hold.uid, signed[i])),
                 result=scores(
                     hold.uid, {k: ratios[k][i] for k in ["blend", "tobler93", "naismith"]}
                 ),
@@ -212,6 +261,7 @@ def main():
     d = st.data
     out = diagnostics(h, d, config)
     out["repeat"] = repeat(d, h)
+    out["history_checks"] = history_checks(h, d, config)
     st.save("dwell_diagnostics", out)
     st.save("dwell_geography", transfer(h, d, config))
     st.save("dwell_progress", live(config, h))

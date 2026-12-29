@@ -46,17 +46,23 @@ fixes, allowing continuous slow descents to count as walking. On 6,209
 hikes by held-out uploaders, six published rules gave median absolute
 relative errors of 12.2--54.0\pct{}, a fitted three-rate model
 10.9\pct{} and gradient-boosted trees using route geometry 10.0\pct{}.
-Whole-hike errors can conceal poor estimates along the way. On
+Rescaling each rule by one factor fitted on other uploaders narrowed
+their range to 11.5--12.8\pct{} and left the three-rate model's gain
+over Tobler's function uncertain (0.61 percentage points, 95\pct{}
+interval $-0.16$ to 1.35). Whole-hike errors can conceal poor estimates along the way. On
 89\pct{} of hikes, Naismith's rule overestimated time on climbs and
 underestimated it on the remaining ground. For 440 uploaders,
 using the first eligible recording to predict the second reduced the
 three-rate model's error from 10.5\pct{} to 8.6\pct{} (gain 1.87
-percentage points, 95\pct{} interval 0.48--3.18). For a fixed set of
+points [0.48, 3.18]). For a fixed set of
 358 targets from 103 uploaders, ten earlier hikes reduced error from
 10.3\pct{} to 6.8\pct{}. The gain persisted in a transfer test across
-elevation models. Across two population calibrations, median errors
-differed by only 0.08 percentage points, yet the share of predictions
-more than 20\pct{} short differed by 1.42 points.
+elevation models. Before personalisation, predictions ran a median
+5.8\pct{} short on hikes predicted under two hours and 6.8\pct{} long
+from six hours. On 49 walks with
+50--100\,m of relief the three-rate model's median error was 19.8\pct{},
+against 9.1\pct{} for Tobler's function, so our results apply to hilly
+terrain.
 \end{abstract}
 
 \section{Introduction}
@@ -112,8 +118,10 @@ records. Tobler's function \citep{tobler1993},
 $v = 6\exp(-3.5\,|s + 0.05|)$\,km/h, makes speed a smooth function of slope,
 fastest on a slight descent. DIN~33466 \citep{din33466} sets 4\,km/h,
 300\,m/h up and 500\,m/h down, and adds half the smaller of the horizontal
-and vertical times to the larger; its times are walking time without breaks,
-as secondary sources describe it. Swiss signposts have used, nationwide
+and vertical times to the larger. We take the rule from the trail handbook
+of the German and Austrian Alpine clubs \citep{wegehandbuch}, and the
+exclusion of breaks from the Alpine club in Munich \citep{davmunich}. We
+have not consulted the standard itself. Swiss signposts have used, nationwide
 since 2006, a degree-15 polynomial in slope giving minutes per horizontal
 kilometre, derived in the 1980s \citep{swisshiking}. The federal
 signposting handbook sets 4.2\,km/h on the flat, walking time without
@@ -178,9 +186,11 @@ restricting the analysis to frequent uploaders.
 \section{Tracks and moving time}
 
 \paragraph{Sources and eligibility.}
-Our three sources were public OpenStreetMap (OSM) GPS traces, the OSM
-GPX dump of 9 April 2013 and the hikr.org collection released under CC0
-on Kaggle. The main OSM crawl (Appendix~\ref{sec:crawl}) covered mountain regions in Italy and
+Our three sources were public OpenStreetMap (OSM) GPS traces
+\citep{osmtraces}, the OSM GPX dump of 9 April 2013 \citep{osmdump} and a
+collection of hikr.org recordings listed under CC0 on Kaggle
+\citep{hikr2018}. Its compiler gathered the recordings in spring 2018 and
+simplified the tracks before release. The main OSM crawl (Appendix~\ref{sec:crawl}) covered mountain regions in Italy and
 elsewhere in Europe. Discovery used at least 150 sampled points with a
 mean speed of 0.3--2.2\,m/s. We retained traces linked to an uploader,
 using a salted identifier as a proxy for a walker. One person may use
@@ -241,8 +251,9 @@ We lack independent labels for natural stops.
 \paragraph{Pieces and duplicates.}
 Within a run we cut the remaining path into complete 100\,m pieces.
 Signed grade $s$ is the difference of DEM heights divided by 100\,m,
-clipped to $[-0.6,0.6]$. We used the 10\,m Italian DEM where available
-and Copernicus GLO-30 elsewhere. We omitted pieces without valid heights,
+clipped to $[-0.6,0.6]$. We used TINITALY, the 10\,m Italian DEM
+\citep{tarquini2007,tinitaly}, where available and Copernicus GLO-30
+\citep{cop30} elsewhere. We omitted pieces without valid heights,
 discarded traces with more than 5\pct{} of pieces above 8\,km/h, and
 removed the remaining pieces above that speed. We screened duplicate
 uploads by matching piece count, duration rounded to 0.001 hours and
@@ -295,7 +306,11 @@ pieces contribute too. We cannot assign the entire difference to rests.
 
 \section{Models}
 
-\paragraph{Classic rules.} We used the published constants throughout.
+\paragraph{Classic rules.} We scored each rule with its published
+constants, then again after multiplying its totals by one population
+factor. The factor is the median ratio of observed to predicted time on
+the 7,253 hikes by the 974 uploaders outside the test set. The boosted
+trees below are recentred in the same way.
 \begin{itemize}
 \item Naismith: $0.1/5 + \mathit{up}/600$ hours per piece.
 \item Rees: pace $0.75 + 0.09\,s + 14.6\,s^2$ s/m with $s$ signed
@@ -389,8 +404,8 @@ surface and difficulty tag, with missing values left missing. We
 excluded source identifiers, elapsed walking time and uploader identity.
 
 Each model used 200 boosting iterations, learning rate 0.07, at most
-31 leaves and at least 200 observations per leaf (scikit-learn 1.10.0,
-seed 42, early stopping disabled). After exponentiating the predicted
+31 leaves and at least 200 observations per leaf (scikit-learn 1.10.0
+\citep{sklearn}, seed 42, early stopping disabled). After exponentiating the predicted
 log times, we summed them by hike. A single scale factor, the median
 observed-to-predicted ratio on the training hikes, recentred each set
 of forecasts. The factors were 1.049, 1.028 and 1.028, respectively.
@@ -444,6 +459,23 @@ in median error without history. A faster vertical rate can offset a
 larger contribution from horizontal time. The fitted rates describe a
 particular model and measurement procedure.
 
+\paragraph{How well the data identify the exponent.}
+The exponent also depends on how the population rates are estimated.
+The fits in Table~\ref{tab:shape} condition on each training hike's
+measured flat speed. In an earlier check, using speed-threshold
+filtering, we instead estimated the three population rates jointly on
+all training hikes, with wider bounds. The estimated exponent was then
+1.26. It ranged from 1.00, its lower bound, to 2.49 across five
+settings of the speed filter. On 6,373 held-out hikes from 977
+uploaders, refitted versions of the blend, the sum, the DIN combination
+applied per piece and the maximum gave median errors of 10.67, 10.63,
+10.73 and 11.01\pct{}. The sum's gain over the blend was 0.04 points
+[$-0.01$, 0.12]. We have not repeated the joint fit with spatial dwell
+detection. These results give no evidence that a high exponent predicts
+whole-hike time better than simple addition once the rates are free to
+adjust. We treat $k=5$ as a modelling choice and draw no conclusion
+from its value.
+
 We held the log-rate widths fixed at (0.12, 0.25, 0.35) throughout the
 exponent comparison. We then compared these widths with half and twice
 their values, with no penalty, and with widths estimated from the
@@ -460,6 +492,15 @@ curve we took up to four latest qualifying targets per uploader and
 used nested histories of the most recent 1, 2, 5 and 10 earlier hikes.
 An earlier target could subsequently serve as history. We repeated
 the comparison requiring only one earlier recording for broader coverage.
+
+Two checks rescored the same targets. The first dropped every target
+whose history held a matching route, using the length and elevation
+criteria of our repeatability analysis (Section~\ref{sec:walker}) and then
+looser ones (15\pct{} of length and 75\,m). The second replaced each
+history with as many recordings from other test uploaders, one from each.
+We drew them at random from the same source and region where at least ten
+other uploaders were available, and otherwise from the same source. These
+borrowed recordings could postdate the target.
 
 
 \paragraph{Comparators and information available.}
@@ -488,9 +529,16 @@ We scored this fit on test uploaders' GLO-30 recordings, excluding
 mixed coverage and allowing only GLO-30 hikes as personal history.
 This restriction tests the portability of fitted parameters. Both elevation sources contributed to model selection.
 
+\paragraph{Predicted duration.}
+We grouped test hikes by the time the three-rate model predicts without
+history. This is known before departure, whereas grouping by observed
+time would select on the error itself.
+
 \paragraph{Metrics.}
 Each target has equal weight. We report the median and 90th percentile
-of $100|\hat t/t-1|$ and the fraction with $\hat t<0.8t$. Intervals
+of $100|\hat t/t-1|$ and the fraction with $\hat t<0.8t$. The signed error
+is the median of $100(\hat t/t-1)$, negative when predictions run short.
+Intervals
 are percentile intervals from 1,000 bootstrap draws of uploaders,
 retaining all their targets and pairing methods within each draw. Gains
 are differences of medians in percentage points. Intervals condition
@@ -509,9 +557,10 @@ median over whole hikes.
 \subsection{Published rules and errors along the route}
 \begin{table}[!ht]
 \centering\small
-\caption{Estimates without history on 6,209 hikes by 981 test uploaders.
-All columns are percentages. The final column is the share of predictions
-more than 20\pct{} below measured moving time.}
+\caption{Estimates without history on 6,209 hikes by 981 test uploaders,
+with published constants and after one population factor per rule. Errors
+and shares are percentages. P90 is the 90th percentile. Short is the share
+of predictions more than 20\pct{} below measured moving time.}
 \label{tab:models}
 \input{tables/dwell_models.tex}
 \end{table}
@@ -521,6 +570,17 @@ Tobler gave the lowest median among the published rules
 (Table~\ref{tab:models}). The three-rate fit improved on it by
 1.26 points [0.50, 1.92]. On the same hikes, the three-rate model
 reduced the 90th percentile of error from 27.80 to 25.51\pct{}.
+
+\paragraph{Rules rescaled to the sample.}
+A rule can miss because its curve is wrong or because its overall pace
+does not suit these walkers. One population factor removes much of the
+second error (Table~\ref{tab:models}, right). Tobler and the Swiss rule
+then both gave 11.52\pct{}. The three-rate model's gains over them fell to
+0.61 points, with intervals of [$-0.16$, 1.35] and [$-0.09$, 1.39]. Its
+gains over the other four rules were 1.40--1.89 points, and those
+intervals excluded zero. About half of its advantage over Tobler's
+published constants therefore reflects overall pace. The three-rate model
+was fitted to the same 974 uploaders, and its own factor would be 1.01.
 
 \paragraph{Why Naismith can be close at the finish.}
 Naismith predicted a median of 96.4\pct{} of measured time.
@@ -570,6 +630,8 @@ Swiss estimate 1.16 times. DIN's published rates of 300\,m/h up
 and 500\,m/h down give substantially more time on sustained slopes
 than the rates fitted to these recordings. Trail signs also serve
 walkers who are poorly represented among public GPS contributors.
+With one population factor DIN's median error was 12.80\pct{}, so most
+of its error here is that margin.
 The comparison quantifies disagreement with this sample and cannot
 determine an appropriate margin for public signage.
 
@@ -633,6 +695,21 @@ experiment in which the other parameters were refitted.}
 \label{fig:altitude}
 \end{figure}
 
+\paragraph{Predicted duration.}
+The three-rate model ran short on brief hikes and long on day-long ones
+(Table~\ref{tab:transfer}, last panel). Its signed error was $-5.83$\pct{}
+[$-7.99$, $-2.62$] on hikes predicted under two hours, 0.33\pct{}
+[$-3.98$, 4.89] between three and four and a half, and 6.84\pct{}
+[2.23, 10.46] from six hours. Predictions fell more than 20\pct{} short on
+14.46\pct{} of the shortest group and 1.36\pct{} of hikes between four and a
+half and six hours. The overall share of 8.87\pct{} hides this contrast.
+From six hours Tobler had the lower median error, 9.17 against 11.17\pct{},
+although the interval for the difference included zero (2.01 points
+[$-1.24$, 4.25]). People who choose long routes may simply walk faster, so
+the trend need not describe how one walker's pace changes. The route
+trees receive length and total ascent, which may account for part of
+their gain.
+
 \paragraph{Terrain and progress.}
 In a separate development analysis we tested one correction at a time, pooling training
 piece times after normalising each hike to its predicted total.
@@ -648,6 +725,7 @@ weather or the people who choose those routes.
 
 
 \subsection{Learning from the same walker}
+\label{sec:walker}
 \paragraph{The first available recording.}
 For 440 uploaders the median error on their second eligible recording
 fell from 10.50\pct{} to 8.63\pct{} using the first (gain 1.87 points
@@ -693,6 +771,22 @@ little information about the descent rate and its predicted duration
 depends little on that rate. The evidence supports a gain over no
 history more clearly than a particular number of recordings to collect.
 
+\paragraph{Repeated routes and borrowed histories.}
+Familiar routes did not explain the gain. Only one of the 358 targets had
+a matching route in its history. Without it, error still fell from 10.31
+to 6.87\pct{} with ten recordings (gain interval [1.97, 5.31]). Under the
+looser criteria 343 targets remained and the gain was 3.55 points
+[1.95, 5.70]. For the first pair the looser criteria left 427 targets and
+a gain of 1.82 [0.43, 3.02].
+
+Borrowed histories made the estimates worse. Ten recordings from ten
+other uploaders raised the median from 10.32 to 12.04\pct{} (loss 1.73
+points [0.27, 2.91]), and a single one raised first-pair error from 10.50
+to 12.95\pct{} (loss 2.46 [0.93, 3.96]). At least 95\pct{} of targets in
+both tests drew on the same source and region. The gain is therefore
+specific to the uploader. It can still include traits of their device and
+recording settings, which come with every recording they share.
+
 \paragraph{Repeatability on familiar routes.}
 We compared walks by the same uploader across the full
 study sample. Starting with an unmatched recording, we grouped remaining
@@ -720,9 +814,10 @@ achievable forecast error.
 \begin{table}[!ht]
 \centering\small
 \caption{Median absolute relative error without personal history
-(\%) on held-out uploaders by DEM, source and region. Intervals
-apply to the frozen blend. The three panels reuse the same recordings.
-Regions with fewer than ten uploaders are omitted.}
+(\%) on held-out uploaders by DEM, source, region and predicted duration.
+The interval, signed error and share more than 20\pct{} short apply to the
+frozen blend. Negative signed errors run short. The four panels reuse the
+same recordings. Regions with fewer than ten uploaders are omitted.}
 \label{tab:transfer}
 \input{tables/d3_transfer.tex}
 \end{table}
@@ -753,10 +848,26 @@ the effect of changing raster resolution on a given route.
 We queried 22 additional OSM tiles on 21 December 2026 across European
 mountain regions, retaining one recording from each of 30 previously
 unknown uploaders. Seventeen met the eligibility criteria. The three-rate model
-gave a median error of 9.10\pct{} [2.77, 12.93]. In a separate
-test of 49 archived walks by 43 previously unused uploaders with
-50--100\,m relief, the model gave 19.76\pct{} [12.11, 24.55].
-Neither sample assesses personalisation.
+gave a median error of 9.10\pct{} [2.77, 12.93]. The Swiss rule gave
+8.03\pct{}, Rees 10.53, Langmuir 11.31, Naismith 11.35, Tobler 11.83
+and DIN 39.95\pct{}. Apart from DIN, every paired interval for the
+difference from the three-rate model included zero. The sample is too
+small to rank the methods.
+
+\paragraph{Low relief.}
+We also scored 49 archived walks by 43 previously unused uploaders with
+50--100\,m of relief, below the 100\,m minimum of the main study. Here
+the three-rate model performed worse than most published rules. Its
+median error was 19.76\pct{} [12.11, 24.55], against 9.06\pct{}
+[6.71, 14.90] for Tobler, 10.88 for Rees, 12.05 for Langmuir, 12.94 for
+Naismith, 18.88 for the Swiss rule and 38.74\pct{} for DIN. The
+difference from Tobler was 10.70 points [$-1.12$, 17.22]. Apart from
+DIN, every paired interval included zero, so the ranking remains
+uncertain. The three-rate model fell more than 20\pct{} short on only
+2.04\pct{} of these walks, against 22.45\pct{} for Tobler. Its large
+errors were therefore almost all overestimates. A flat speed of
+3.77\,km/h, fitted to hillier walks, may be too slow for this terrain.
+Neither of these two samples assesses personalisation.
 
 \section{Discussion}
 
@@ -765,7 +876,7 @@ second walk was scored. The longer-history test also showed a gain,
 although its frequent uploaders may walk more consistently than
 occasional contributors. The two samples answer different questions.
 We cannot infer an optimal number of recordings or a physiological
-law from the selected exponent. Changes to the fitted rates can
+law from the selected exponent, which the data do not identify well. Changes to the fitted rates can
 compensate for changes to the combination rule.
 
 
@@ -801,15 +912,20 @@ on how walkers use the estimate. These data contain no observations
 of accidents or of decisions made from forecasts.
 
 \paragraph{Does duration matter?}
-Our simple correction after three predicted hours showed little benefit.
-A richer model may help on long outings. In the 4.5--10 hour group,
+It matters for the population estimate, which ran short on brief hikes
+and long on day-long ones. Our correction after three predicted hours
+could not remove that trend, because we fitted it to piece times
+normalised within each hike. A population model could take predicted
+duration or route length as an input, as the route trees do. Pace changes
+within an outing are a separate question, and a richer model may help on
+long ones. In the 4.5--10 hour group,
 \citet[Table~II]{dalland2026} report that learning a variable target
 speed reduced mean absolute percentage error from 16.3 to 14.1\pct{}.
 Across all durations, error rose slightly from 15.3 to 15.7\pct{}
 despite better local speed estimates. Their means by observed duration
 and our medians on held-out uploaders are not directly comparable.
 A useful next test would combine earlier hikes with a dynamic pace
-model and stratify results by duration predicted before departure.
+model and compare results within bands of predicted duration.
 
 \paragraph{Sensitivity to the definition of moving time.}
 The benefit of personalisation persisted under both cleaning methods.
@@ -825,9 +941,14 @@ therefore cannot establish which method best identifies natural stops.
 \paragraph{Limitations.}
 Uploaders self-select. The recorded path supplies the route and can
 differ from a planned line. Relief, speed and minimum-length screens
-restrict the population. Both DEM error and positional drift affect
-grade and distance, particularly on steep switchbacks. Hikers can
-repeat routes across their history and target. The primary analysis holds out uploaders. Routes can overlap
+restrict the population. In particular, our results do not support
+using the population rates on walks with less than 100\,m of relief,
+where published rules had lower median errors in a small sample. Both DEM error and positional drift affect
+grade and distance, particularly on steep switchbacks. The hikr.org
+tracks were simplified before release, which can shorten paths and leave
+fewer fixes for finding stops. A personal history carries its uploader's
+device and recording settings as well as their pace, and our design cannot
+separate the two. The primary analysis holds out uploaders. Routes can overlap
 between training and test samples. Intervals do not include uncertainty in defining movement.
 
 The independent OSM sample is small and contains one recording per
@@ -842,7 +963,9 @@ A single recorded hike improved the estimate for the next outing.
 On a fixed set of targets, ten earlier hikes reduced median error
 from 10.3\pct{} to 6.8\pct{}. The benefit of personalisation persisted
 under different definitions of moving time. Whole-hike errors can
-conceal opposing biases on climbs and descents. Route planners should
+conceal opposing biases on climbs and descents. Once published rules were
+rescaled to the sample, the three-rate model's advantage over Tobler's
+function was uncertain. Route planners should
 also report how often estimates fall substantially short.
 
 \section{Data and code}
@@ -859,12 +982,28 @@ to the aggregate results under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 Third-party materials retain their own terms.
 
+GPS traces and path attributes are \textcopyright{}
+\href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}.
+Italian
+elevations derive from TINITALY by INGV
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}), which we
+reprojected and mosaicked. Other elevations were produced using Copernicus
+WorldDEM-30 \textcopyright{} DLR e.V. 2010--2014 and \textcopyright{} Airbus
+Defence and Space GmbH 2014--2018 provided under COPERNICUS by the European
+Union and ESA; all rights reserved.
+
 \section*{Ethics and data protection}
 We used public OSM traces and the CC0 hikr.org collection. No participants
 were recruited. We trimmed 200\,m at each end and pseudonymised track and
 uploader identifiers with a private salt. We report aggregates only and
 suppress groups below ten uploaders. We do not redistribute OSM traces.
 The author has no institutional affiliation and consulted no ethics committee.
+
+\section*{Use of AI tools}
+The author used Claude (Anthropic), through the Claude Code tool, to
+help write and run the analysis code, search the literature, and draft
+and edit this manuscript. The author takes full responsibility for the
+content.
 
 \section*{Competing interests}
 The author develops and operates Adret (\url{https://adret.it}), a route

@@ -139,7 +139,11 @@ def match_hike(row):
         n_pts += len(ways)
         n_ok += int((ways >= 0).sum())
         walked += rs[-1, 2]
-    np.savez_compressed(MATCHED / f"{tid}.npz", **arrays)
+    # Renamed into place: a killed run leaves no half-written file.
+    part = MATCHED / f"{tid}.part"
+    with part.open("wb") as f:
+        np.savez_compressed(f, **arrays)
+    part.replace(MATCHED / f"{tid}.npz")
     return {"track_id": tid, "points": n_pts, "matched_share": round(n_ok / n_pts, 4) if n_pts else 0, "walked_km": round(walked / 1000, 3), "matched_km": round(matched / 1000, 3)}
 
 
@@ -188,12 +192,14 @@ def main():
     # The graph is Italy's: hikes wholly on Copernicus (abroad) cannot match.
     hikes = [r for r in hikes if r.get("dem_src") in ("italy", "mixed") or (r.get("dem_src") == "cop30" and r.get("class") == "baro")]
     done = set() if args.refresh else {p.stem for p in MATCHED.glob("*.npz")}
-    todo = [r for r in hikes if r["track_id"] not in done]
-    print(f"{len(todo)} hikes to match ({len(hikes) - len(todo)} already done)", flush=True)
     rows = []
     if SUMMARY.exists() and not args.refresh:
         with SUMMARY.open() as f:
             rows = [r for r in csv.DictReader(f) if r["track_id"] in done]
+    # Matched by a run that stopped before the summary: matched again for its row.
+    done = {r["track_id"] for r in rows}
+    todo = [r for r in hikes if r["track_id"] not in done]
+    print(f"{len(todo)} hikes to match ({len(hikes) - len(todo)} already done)", flush=True)
     with ThreadPoolExecutor(args.threads) as pool:
         for i, row in enumerate(pool.map(match_hike, todo)):
             rows.append(row)

@@ -39,12 +39,26 @@ def test_independent_recomputations_agree():
         assert tree[n]["cells"]["personal"]["median"] == cell["median"]
 
 
+def test_scaled_rules_and_history_checks_share_the_frozen_targets():
+    diagnostic, tree, test = map(read, ["diagnostics", "boost", "test"])
+    assert tree["scaled_rules"]["targets"] == test["all"]["targets"]
+    frozen = test["all"]["cells"]["candidate"]["median"]
+    assert tree["scaled_rules"]["cells"]["blend"]["median"] == frozen
+    for key, group in diagnostic["history_checks"].items():
+        borrowed = group["other_uploaders"]
+        assert borrowed["targets"] == test[key]["targets"]
+        assert borrowed["cells"]["0"]["median"] == test[key]["cells"]["0"]["median"]
+        assert group["no_similar"]["targets"] <= group["no_repeats"]["targets"]
+
+
 def test_coverage_and_histograms():
     diagnostic = read("diagnostics")
     for key in ("source", "dem_src"):
         groups = diagnostic["groups"][key].values()
         assert sum(g["result"]["targets"] for g in groups) == diagnostic["pop"]["targets"]
         assert sum(g["pieces"] for g in groups) == 1498292
+    duration = diagnostic["groups"]["duration"].values()
+    assert sum(g["result"]["targets"] for g in duration) == diagnostic["pop"]["targets"]
     assert sum(diagnostic["s"]["pieces"]) == sum(diagnostic["elev"]["pieces"])
     for groups in diagnostic["groups"].values():
         assert all(g["result"]["hikers"] >= 10 for g in groups.values())

@@ -7,6 +7,8 @@ from common import FIGURES, ROOT, TABLES, plt
 
 def main():
     d = json.loads((ROOT / "data/dwell_test.json").read_text())
+    # Every rule again, after one population scale factor fitted off the test hikes.
+    boost = json.loads((ROOT / "data/dwell_boost.json").read_text())
     # The reference calibration of the same model is reported in the appendix.
     labels = {
         "candidate": "Three-rate model",
@@ -18,20 +20,33 @@ def main():
         "din_hike": "DIN 33466",
     }
     lines = [
-        r"\begin{tabular}{lrrrr}",
+        r"\begin{adjustbox}{max width=\linewidth}",
+        r"\begin{tabular}{lrrrrrrrr}",
         r"\toprule",
-        r"Model & Median & 95\% interval & 90th percentile & Short by $>20\%$ \\",
+        r"& \multicolumn{4}{c}{Published constants} & \multicolumn{4}{c}{One population factor} \\",
+        r"\cmidrule(lr){2-5}\cmidrule(l){6-9}",
+        r"Model & Median & 95\% interval & P90 & Short & Factor & Median & 95\% interval & Short \\",
         r"\midrule",
     ]
     for key, label in labels.items():
         c = d["all"]["cells"][key]
         a, b = c["ci"]
+        # The three-rate model is already fitted to these uploaders and stays as frozen.
+        scaled = "--- & --- & --- & ---"
+        if key != "candidate":
+            name = "din" if key == "din_hike" else key
+            s = boost["scaled_rules"]["cells"][name]
+            lwr, upr = s["ci"]
+            scaled = (
+                f"{boost['rule_scales'][name]:.2f} & {s['median']:.2f} & "
+                f"[{lwr:.2f}, {upr:.2f}] & {s['under20']:.2f}"
+            )
         lines.append(
-            f"{label} & {c['median']:.2f} & [{a:.2f}, {b:.2f}] & {c['p90']:.2f} & {c['under20']:.2f} "
-            + r"\\"
+            f"{label} & {c['median']:.2f} & [{a:.2f}, {b:.2f}] & {c['p90']:.2f} & "
+            f"{c['under20']:.2f} & {scaled} " + r"\\"
         )
     (TABLES / "dwell_models.tex").write_text(
-        "\n".join([*lines, r"\bottomrule", r"\end{tabular}", ""])
+        "\n".join([*lines, r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", ""])
     )
     cells = d["chronological"]["cells"]
     lines = [

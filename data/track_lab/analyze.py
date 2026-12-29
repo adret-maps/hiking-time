@@ -206,7 +206,7 @@ def _process(path, source):
     g = tl.dem_gain(dem(), segs)
     if g:
         row["dem_rec_up"], row["dem_rec_down"] = g
-    g = tl.dem_gain(dem(), segs, step_m=tl.PLAN_STEP_M, threshold=tl.TRAIL_NOISE_M, max_points=None)
+    g = tl.dem_gain(dem(), segs, step_m=tl.PLAN_STEP_M, threshold=tl.TRAIL_NOISE_M, max_points=None, apart_m=0)
     if g:
         row["dem_plan_up"], row["dem_plan_down"] = g
     if row["class"] in ("baro", "smooth"):
@@ -215,7 +215,7 @@ def _process(path, source):
             row[f"baro_ref{thr}_up"], row[f"baro_ref{thr}_down"] = u, d
         for step in SWEEP_STEPS:
             for thr in SWEEP_THRESHOLDS:
-                g = tl.dem_gain(dem(), segs, step_m=step, threshold=thr, max_points=None, round_m=False)
+                g = tl.dem_gain(dem(), segs, step_m=step, threshold=thr, max_points=None, round_m=False, apart_m=0)
                 if g:
                     row[f"sw_{step}_{thr}"] = g[0]
 

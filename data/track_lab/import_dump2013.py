@@ -109,11 +109,13 @@ def main():
                 continue
             if not m.isfile() or "/identifiable/" not in m.name or not m.name.endswith(".gpx"):
                 continue
+            if ids is None:
+                raise SystemExit("dump2013: no metadata.xml before the first trace, cannot tell the regions")
             seen += 1
             if seen % 50000 == 0:
                 c.log(f"dump2013: {seen} files scanned, {stored} stored")
             tid = int(Path(m.name).stem)
-            if ids is not None and tid not in ids:
+            if tid not in ids:
                 continue
             hid = c.anon_id(tid)
             if c.stored(hid) or any(OUT.glob(f"{hid}*.gpx.gz")):

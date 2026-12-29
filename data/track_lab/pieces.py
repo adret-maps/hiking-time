@@ -56,7 +56,8 @@ HIKE_COLS = ["track_id", "source", "class", "region", "moving_lab_h", "moving_ap
 
 def app_moving_s(seg):
     """movingTotals over restSteps (track.ts) on raw fixes: no accuracy in
-    a GPX, so the rest radius is REST_RADIUS_M; no Kalman distances."""
+    a GPX, so the rest radius is REST_RADIUS_M (and the slow walks rests.ts
+    tells from rests under a poor fix do not arise); no Kalman distances."""
     t, lat, lon = seg[:, 3], seg[:, 0], seg[:, 1]
     n = len(seg)
     run_start = np.concatenate([[True], np.diff(t) > APP_GAP_S])

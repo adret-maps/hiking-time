@@ -103,6 +103,18 @@ def main():
         )
         / total
     )
+    # Give each published rule the population scale factor the trees receive.
+    rules = ("tobler93", "naismith", "langmuir", "rees", "swiss", "din")
+    out["rule_scales"] = {
+        key: float(np.median(1 / predictions[key][~test])) for key in ("blend", *rules)
+    }
+    out["scaled_rules"] = scores(
+        h.uid[test],
+        dict(
+            blend=baseline[test],
+            **{key: predictions[key][test] * out["rule_scales"][key] for key in rules},
+        ),
+    )
     out["cancellation"] = {}
     for key, z in parts.items():
         err = z - d["t"]

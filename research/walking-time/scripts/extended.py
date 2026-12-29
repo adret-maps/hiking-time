@@ -155,11 +155,22 @@ def tables(d):
                 other="Other regions",
             ),
         ),
+        (
+            "duration",
+            {
+                "under2": "Predicted under 2 h",
+                "2to3": "2 to 3 h",
+                "3to4.5": "3 to 4.5 h",
+                "4.5to6": "4.5 to 6 h",
+                "over6": "6 h or more",
+            },
+        ),
     ]:
         if rows:
             rows.append(None)
         for key, label in names.items():
-            r = pop[group][key]["result"]
+            a = pop[group][key]
+            r = a["result"]
             c = r["cells"]
             rows.append(
                 [
@@ -168,13 +179,25 @@ def tables(d):
                     r["hikers"],
                     fmt(c["blend"]["median"]),
                     ci(c["blend"]),
+                    fmt(a["signed"]).replace("-", "$-$"),
+                    fmt(c["blend"]["under20"]),
                     fmt(c["tobler93"]["median"]),
                     fmt(c["naismith"]["median"]),
                 ]
             )
     table(
         "transfer",
-        ["Group", "Hikes", "Uploaders", "Blend", r"95\% interval", "Tobler", "Naismith"],
+        [
+            "Group",
+            "Hikes",
+            "Uploaders",
+            "Blend",
+            r"95\% interval",
+            "Signed",
+            "Short",
+            "Tobler",
+            "Naismith",
+        ],
         rows,
     )
     rows = []
