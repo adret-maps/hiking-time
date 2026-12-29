@@ -2,7 +2,7 @@
 
 **Personalising moving-time estimates from earlier GPS recordings**
 
-[Mathieu Treves](https://orcid.org/0009-0008-4408-8776) · Independent researcher · December 2026 preprint
+[Mathieu Treves](https://orcid.org/0009-0008-4408-8776) · Independent researcher · December 2026 preprint · [doi:10.5281/zenodo.25733955](https://doi.org/10.5281/zenodo.25733955)
 
 [Read the paper](Treves_2026_Personalised_Hiking_Time.pdf) · [Explore the results](research/walking-time/data) · [Find the inputs](DATA.md) · [Run the analysis](REPRODUCE.md)
 
@@ -37,7 +37,7 @@ This rebuilds six figures and nine tables from aggregate results, verifies check
 
 ## Citation and contact
 
-Treves, M. (2026). _How long is this hike? Personalising moving-time estimates from earlier GPS recordings_. Preprint, December 2026. Please include the Git commit when referring to an analysis run.
+Treves, M. (2026). _How long is this hike? Personalising moving-time estimates from earlier GPS recordings_. Preprint, December 2026. Zenodo. [https://doi.org/10.5281/zenodo.25733955](https://doi.org/10.5281/zenodo.25733955). The DOI covers all versions. Please include the Git commit when referring to an analysis run.
 
 [MIT code and CC BY 4.0 research materials](LICENSE.md) · [Machine-readable citation](CITATION.cff) · [Attribution and reuse](NOTICE.md) · [info@adret.it](mailto:info@adret.it)
 

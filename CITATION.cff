@@ -15,3 +15,18 @@ keywords:
   - moving time
   - GPS
   - OpenStreetMap
+preferred-citation:
+  type: article
+  status: preprint
+  title: "How long is this hike? Personalising moving-time estimates from earlier GPS recordings"
+  authors:
+    - family-names: Treves
+      given-names: Mathieu
+      orcid: "https://orcid.org/0009-0008-4408-8776"
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25733955
+  url: "https://doi.org/10.5281/zenodo.25733955"
+  license: CC-BY-4.0
